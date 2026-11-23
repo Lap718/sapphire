@@ -46,5 +46,6 @@ S = nil
 ---> add more wood types
 ---> add grass variants
 --- add workbench types
+--- add the freezer
 --- add the low river
 --- add more building blocks
