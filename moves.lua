@@ -43,6 +43,7 @@ core.register_on_joinplayer(function(player)
 	end)
 -- actually make the new moves
 add.playerstep(function(dtime, player)
+	local S = core.get_translator("sapphire")
 	local vel = player:get_velocity()
 	if vel.x == 0 and vel.z == 0 then
 	velly = false
@@ -75,7 +76,9 @@ add.playerstep(function(dtime, player)
 	else
 		player:hud_set_hotbar_image("mcla_inventory_hotbar.png")
 	core.sound_play("ready", {
-		object = player, max_hear_distance = 40
+		object = player,
+		max_hear_distance = 40,
+		description = S("Dash Ready")
 	}, true)
 	player:set_physics_override({
 		speed = 1
@@ -95,7 +98,9 @@ add.playerstep(function(dtime, player)
 		x = vel.x * 2.25, y = vel.y * 1, z = vel.z * 2.25
 	})
 	core.sound_play("longjump", {
-		object = player, max_hear_distance = 40
+		object = player,
+		max_hear_distance = 40,
+		description = S("Player Dashes Inefficiently")
 	}, true)
 	end
 	if player:get_player_control()["zoom"] and vell and zoomdb[playername] >= 2 then
@@ -104,12 +109,16 @@ add.playerstep(function(dtime, player)
 		x = vel.x * 4.5, y = vel.y * 2, z = vel.z * 4.5
 	})
 	core.sound_play("dash", {
-		object = player, max_hear_distance = 40
+		object = player,
+		max_hear_distance = 40,
+		description = S("Player Dashes")
 	}, true)
 	end
 	if player:get_player_control()["jump"] and player:get_player_control()["sneak"] and vell and zoomdb[playername] >= 2 then
 	core.sound_play("longjump", {
-		object = player, max_hear_distance = 40
+		object = player,
+		max_hear_distance = 40,
+		description = S("Player Long Jumps")
 	}, true)
 	player:add_velocity({
 		x = math.sin(player:get_look_horizontal()) * -16, y = 0, z = math.cos(player:get_look_horizontal()) * 16
