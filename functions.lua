@@ -87,6 +87,7 @@ local simple_overrides = {
 	drop = "drop",
 	drawtype = "drawtype",
 }
+
 for short, long in pairs(simple_overrides)
 do
 add[short] = function(name, value)
@@ -137,6 +138,48 @@ add.mesh = function(name, mesh)
 add.drawtype(name, "mesh")
 add.light(name)
 add.override(name, "mesh", mesh)
+end
+----- for mesecons!!
+local simple_msctypes = {
+	conduct = "conductor",
+	receive = "receptor"
+}
+add.msc = {}
+for short, long in simple_msctypes
+do
+	add.msc[short] = function(on, off)
+		local states = {
+			on = on,
+			off = off
+		}
+		if mesecon then
+			for state, node in pairs(states)
+			do
+				local msctable = core.registered_nodes[node].mesecons
+				msctable[long].state = mesecon.state[state]
+				msctable[long].onstate = on
+				msctable.conductor.offstate = off
+				msctable[long].rules = mesecon.rules.default
+				add.override(node, "mesecons", msctable)
+			end
+		end
+	end
+end
+add.msc.effect = function(on, off, actions)
+	local states = {
+		on, off
+	}
+	for _, node in ipairs(states)
+	do
+		if mesecon then
+			local msctable = core.registered_nodes[node].mesecons
+			for cause, effect in actions
+			do
+				msctable["action_"..cause] = effect
+			end
+		end
+		add.override(node, "mesecons", msctable)
+	end
 end
 ---- functions that register new items with some special properties
 add.clone = function(name, newname)
