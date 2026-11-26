@@ -39,6 +39,57 @@ core.register_abm({
 	end
 	end
 })
+-- greenstone
+core.register_abm({
+	label = "greenstone torch placement",
+	nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_off_wall"},
+	interval = 0.1,
+	chance = 1,
+	action = function(pos, node)
+		if node.param2 == 0 then
+			core.swap_node(pos, {name = "air", param2 = 1})
+			core.add_item(pos, node.name)
+		elseif node.param2 ~= 1 then
+			core.swap_node(pos, {name = node.name:gsub("floor", "wall"), param2 = node.param2})
+		else
+			core.swap_node(pos, {name = node.name:gsub("wall", "floor"), param2 = 1})
+		end
+		
+	end
+})
+core.register_abm({
+	label = "greenstone torch logic",
+	nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_off_wall"},
+	interval = 0.02,
+	chance = 1,
+	action = function(pos, node)
+		local offsets = {
+			{x=0.,y=-2,z=0.},
+			{x=2.,y=0.,z=0.},
+			{x=-2,y=0.,z=0.},
+			{x=0.,y=0.,z=2.},
+			{x=0.,y=0.,z=-2}
+		}
+		local offset = offsets[node.param2] or {x=0,y=0,z=0}
+		local msc = core.registered_nodes[core.get_node({x=pos.x+offset.x,y=pos.y+offset.y,z=pos.z+offset.z}).name].mesecons or {conductor = {state=mesecon.state.off}}
+		offset = nil
+		local msctype = msc.conductor or msc.receptor
+		local state = msctype.state
+		if state == mesecon.state.off then
+			gsubs = {
+				"_off",
+				"_on"
+			}
+		else
+			gsubs = {
+				"_on",
+				"_off"
+			}
+		end
+		core.swap_node(pos, {name = node.name:gsub(gsubs[1], gsubs[2]), param2 = node.param2})
+		mesecon["receptor"..gsubs[2]](pos, mesecon.rules.default)
+	end
+})
 -- snow and grass
 --- for frigidfields mapgen
 core.register_abm({

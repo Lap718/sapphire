@@ -145,7 +145,7 @@ local simple_msctypes = {
 	receive = "receptor"
 }
 add.msc = {}
-for short, long in simple_msctypes
+for short, long in pairs(simple_msctypes)
 do
 	add.msc[short] = function(on, off)
 		local states = {
@@ -155,10 +155,11 @@ do
 		if mesecon then
 			for state, node in pairs(states)
 			do
-				local msctable = core.registered_nodes[node].mesecons
+				local msctable = core.registered_nodes[node].mesecons or {}
+				msctable[long] = msctable[long] or {}
 				msctable[long].state = mesecon.state[state]
 				msctable[long].onstate = on
-				msctable.conductor.offstate = off
+				msctable[long].offstate = off
 				msctable[long].rules = mesecon.rules.default
 				add.override(node, "mesecons", msctable)
 			end
@@ -172,10 +173,11 @@ add.msc.effect = function(on, off, actions)
 	for _, node in ipairs(states)
 	do
 		if mesecon then
-			local msctable = core.registered_nodes[node].mesecons
+			local msctable = core.registered_nodes[node].mesecons or {}
+			msctable.effector = msctable.effector or {}
 			for cause, effect in actions
 			do
-				msctable["action_"..cause] = effect
+				msctable.effector["action_"..cause] = effect
 			end
 		end
 		add.override(node, "mesecons", msctable)
