@@ -40,6 +40,7 @@ core.register_abm({
 	end
 })
 -- greenstone
+--- placement
 core.register_abm({
 	label = "greenstone torch placement",
 	nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_off_wall"},
@@ -57,39 +58,65 @@ core.register_abm({
 		
 	end
 })
-core.register_abm({
-	label = "greenstone torch logic",
-	nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_off_wall"},
-	interval = 0.02,
-	chance = 1,
-	action = function(pos, node)
-		local offsets = {
-			{x=0.,y=-2,z=0.},
-			{x=2.,y=0.,z=0.},
-			{x=-2,y=0.,z=0.},
-			{x=0.,y=0.,z=2.},
-			{x=0.,y=0.,z=-2}
-		}
-		local offset = offsets[node.param2] or {x=0,y=0,z=0}
-		local msc = core.registered_nodes[core.get_node({x=pos.x+offset.x,y=pos.y+offset.y,z=pos.z+offset.z}).name].mesecons or {conductor = {state=mesecon.state.off}}
-		offset = nil
-		local msctype = msc.conductor or msc.receptor
-		local state = msctype.state
-		if state == mesecon.state.off then
-			gsubs = {
-				"_off",
-				"_on"
+if mesecon then
+	--- logic
+	core.register_abm({
+		label = "greenstone torch logic",
+		nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_off_wall"},
+		interval = 0.02,
+		chance = 1,
+		action = function(pos, node)
+			local offsets = {
+				{x=0.,y=-2,z=0.},
+				{x=2.,y=0.,z=0.},
+				{x=-2,y=0.,z=0.},
+				{x=0.,y=0.,z=2.},
+				{x=0.,y=0.,z=-2}
 			}
-		else
-			gsubs = {
-				"_on",
-				"_off"
-			}
+			local offset = offsets[node.param2] or {x=0,y=0,z=0}
+			local msc = core.registered_nodes[core.get_node({x=pos.x+offset.x,y=pos.y+offset.y,z=pos.z+offset.z}).name].mesecons or {conductor = {state=mesecon.state.off}}
+			offset = nil
+			local msctype = msc.conductor or msc.receptor
+			local state = msctype.state
+			if state == mesecon.state.off then
+				gsubs = {
+					"_off",
+					"_on"
+				}
+			else
+				gsubs = {
+					"_on",
+					"_off"
+				}
+			end
+			core.swap_node(pos, {name = node.name:gsub(gsubs[1], gsubs[2]), param2 = node.param2})
+			mesecon["receptor"..gsubs[2]](pos, mesecon.rules.default)
 		end
-		core.swap_node(pos, {name = node.name:gsub(gsubs[1], gsubs[2]), param2 = node.param2})
-		mesecon["receptor"..gsubs[2]](pos, mesecon.rules.default)
-	end
-})
+	})
+	core.register_abm({
+		label = "pressure plate logic",
+		nodenames = {"minecraft:plate_on_wood", "minecraft:plate_off_wood", "minecraft:plate_on_stone", "minecraft:plate_off_stone"},
+		interval = 0.02,
+		chance = 1,
+		action = function(pos, node)
+			gsubs = {
+					"_on",
+					"_off"
+			}
+			for obj in core.objects_inside_radius(pos, 1)
+			do
+				if obj:is_player() or not node.name:find("stone") then
+					gsubs = {
+						"_off",
+						"_on"
+					}
+				end
+			end
+			core.swap_node(pos, {name = node.name:gsub(gsubs[1], gsubs[2]), param2 = node.param2})
+				mesecon["receptor"..gsubs[2]](pos, mesecon.rules.pplate)
+		end
+	})
+end
 -- snow and grass
 --- for frigidfields mapgen
 core.register_abm({

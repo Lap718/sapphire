@@ -106,7 +106,7 @@ add.group(name, "dig_immediate")
 end
 add.group = function(name, group, value)
 if not value then
-local value = 2
+value = 2
 end
 local node = core.registered_nodes[name] or {
 	groups = {}}
@@ -115,6 +115,10 @@ groups[group] = value
 core.override_item(name, {
 	groups = groups
 })
+value = nil
+end
+add.nici = function(name)
+	add.group(name, "not_in_creative_inventory", 1)
 end
 add.fallthrough = function(name)
 add.override(name, "walkable", false)
@@ -164,23 +168,6 @@ do
 				add.override(node, "mesecons", msctable)
 			end
 		end
-	end
-end
-add.msc.effect = function(on, off, actions)
-	local states = {
-		on, off
-	}
-	for _, node in ipairs(states)
-	do
-		if mesecon then
-			local msctable = core.registered_nodes[node].mesecons or {}
-			msctable.effector = msctable.effector or {}
-			for cause, effect in actions
-			do
-				msctable.effector["action_"..cause] = effect
-			end
-		end
-		add.override(node, "mesecons", msctable)
 	end
 end
 ---- functions that register new items with some special properties
@@ -234,7 +221,7 @@ core.register_abm({
 				x = 0, y = -5 * math.random(2, 15) / 100, z = 0
 			},
 			expirationtime = 10,
-			size = 3.0 * math.random(0.8, 1),
+			size = 0.3 * math.random(8, 10),
 			jitter = {
 				min = vector.new(-1, 0, -1),
 				max = vector.new(1, 0, 1),
