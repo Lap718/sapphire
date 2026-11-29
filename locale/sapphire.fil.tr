@@ -72,6 +72,9 @@ Dash Ready=Pwede nang Tumakbo
 Player Dashes=Takbo
 Player Long Jumps=Mahabang Talon
 Player Dashes Inefficiently=Magulong Takbo
+Pressure Plate Clicks=[plato]
+Button Pressed=Pindot
+Button Depressed=Natapos na Pindot
 ## Greenstone
 this is a conductive material=pwedeng ma-on o ma-off ito
 Greenstone=Berdeng Pulbos
@@ -79,3 +82,4 @@ Greenstone Ore=Berdeng Bato
 Greenstone Torch=Berdeng Ilaw
 Wooden Pressure Plate=Plato ng Kahoy
 Stone Pressure Plate=Plato ng Bato
+Stone Button=Pindutan

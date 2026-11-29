@@ -104,10 +104,59 @@ core.register_craft({
 		{"minecraft:oak", "minecraft:oak", "minecraft:oak"}
 	}
 })
+--- button
+add.stone("minecraft:button_off", "Stone Button", {terrain(1)})
+add.nodebox("minecraft:button_off", {
+	type = "fixed",
+	fixed = {
+		{-0.1875, -0.5000, -0.1250, 0.1875, -0.3750, 0.1250}
+	}
+})
+add.instamine("minecraft:button_off")
+add.group("minecraft:button_off", "attached_node", 1)
+add.fallthrough("minecraft:button_off")
+add.rotate("minecraft:button_off", "wallmounted")
+add.clone("minecraft:button_off", "minecraft:button_on")
+add.nodebox("minecraft:button_on", {
+	type = "fixed",
+	fixed = {
+		{-0.1875, -0.5000, -0.1250, 0.1875, -0.4375, 0.1250}
+	}
+})
+add.unbreaking("minecraft:button_on")
+add.drop("minecraft:button_on", "minecraft:button_off")
+add.override("minecraft:button_off", "on_rightclick", function(pos)
+	local node = core.get_node(pos) or {param2=1}
+	local ruleset = mesecon.merge_rule_sets(mesecon.rules.wallmounted_get(node), vector.multiply(core.wallmounted_to_dir(node.param2), -2))
+	local S = core.get_translator("sapphire")
+	core.set_node(pos, {name = "minecraft:button_on", param2 = node.param2})
+	core.sound_play("pplate_step_on",{
+				pos = pos,
+				max_hear_distance = 4,
+				description = S("Button Pressed")
+	}, true)
+	if mesecon then
+		mesecon.receptor_on(pos, ruleset)
+	end
+	core.after(1, function()
+		if core.get_node(pos)["name"] == "minecraft:button_on" then
+			core.set_node(pos, {name = "minecraft:button_off", param2 = node.param2})
+			core.sound_play("pplate_step_off",{
+				pos = pos,
+				max_hear_distance = 4,
+				description = S("Button Depressed")
+			}, true)
+			if mesecon then
+				mesecon.receptor_off(pos, ruleset)
+			end
+		end
+	end)
+end)
 -- mesecons compatibility
-add.msc.receive("minecraft:plate_on_wood", "minecraft:plate_off_wood")
-add.msc.receive("minecraft:plate_on_stone", "minecraft:plate_off_stone")
+add.msc.receive("minecraft:plate_on_wood", "minecraft:plate_off_wood", "pplate")
+add.msc.receive("minecraft:plate_on_stone", "minecraft:plate_off_stone", "pplate")
 add.msc.conduct("minecraft:greenstone_on", "minecraft:greenstone")
 add.msc.receive("minecraft:lightstone_ore", "minecraft:greenstone_ore")
-add.msc.conduct("minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_off_floor")
-add.msc.conduct("minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_wall")
+add.msc.receive("minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_off_floor")
+add.msc.receive("minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_wall")
+add.msc.receive("minecraft:button_on", "minecraft:button_off", "alldirs")

@@ -85,6 +85,7 @@ local simple_overrides = {
 	waving = "waving",
 	rotate = "paramtype2",
 	drop = "drop",
+	timer = "on_timer",
 	drawtype = "drawtype",
 }
 
@@ -144,18 +145,22 @@ add.light(name)
 add.override(name, "mesh", mesh)
 end
 ----- for mesecons!!
-local simple_msctypes = {
+local msctypes = {
 	conduct = "conductor",
 	receive = "receptor"
 }
 add.msc = {}
-for short, long in pairs(simple_msctypes)
+for short, long in pairs(msctypes)
 do
-	add.msc[short] = function(on, off)
+	add.msc[short] = function(on, off, rules)
 		local states = {
 			on = on,
 			off = off
 		}
+		ruleset = mesecon.rules[rules] or mesecon.rules.default
+		if type(rules) ~= "string" then
+			ruleset = rules
+		end
 		if mesecon then
 			for state, node in pairs(states)
 			do
@@ -164,7 +169,8 @@ do
 				msctable[long].state = mesecon.state[state]
 				msctable[long].onstate = on
 				msctable[long].offstate = off
-				msctable[long].rules = mesecon.rules.default
+				msctable[long].rules = ruleset
+				ruleset = nil
 				add.override(node, "mesecons", msctable)
 			end
 		end

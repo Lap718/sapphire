@@ -58,12 +58,32 @@ core.register_abm({
 		
 	end
 })
+--- logic
+core.register_abm({
+	label = "greenstone particles",
+	nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:lightstone_ore"},
+	interval = 0.01,
+	chance = 1,
+	action = function(pos, node)
+		core.add_particle({
+		pos = vector.offset(pos, math.random(-5,5) / 100, math.random(-10,0) / 100, math.random(-5,5) / 100),
+		jitter = {
+			min = vector.new(-2, 0, -2),
+			max = vector.new(2, 2, 2),
+			bias = 0
+		},
+		velocity = vector.new(math.random(1,2) * 0.5 - 1,math.random(1,2) * 0.5 - 1,math.random(1,2) * 0.5 - 1),
+		expirationtime = 1,
+		size = 0.3 * math.random(8, 10),
+		texture = "mobs_fire_particle.png^[colorizehsl:120:100"
+	})
+	end
+})
 if mesecon then
-	--- logic
 	core.register_abm({
 		label = "greenstone torch logic",
 		nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_off_wall"},
-		interval = 0.02,
+		interval = 1,
 		chance = 1,
 		action = function(pos, node)
 			local offsets = {
@@ -76,7 +96,7 @@ if mesecon then
 			local offset = offsets[node.param2] or {x=0,y=0,z=0}
 			local msc = core.registered_nodes[core.get_node({x=pos.x+offset.x,y=pos.y+offset.y,z=pos.z+offset.z}).name].mesecons or {conductor = {state=mesecon.state.off}}
 			offset = nil
-			local msctype = msc.conductor or msc.receptor
+			local msctype = msc.conductor or msc.receptor or msc.effector or {state=mesecon.state.off}
 			local state = msctype.state
 			if state == mesecon.state.off then
 				gsubs = {
@@ -90,33 +110,43 @@ if mesecon then
 				}
 			end
 			core.swap_node(pos, {name = node.name:gsub(gsubs[1], gsubs[2]), param2 = node.param2})
-			mesecon["receptor"..gsubs[2]](pos, mesecon.rules.default)
-		end
-	})
-	core.register_abm({
-		label = "pressure plate logic",
-		nodenames = {"minecraft:plate_on_wood", "minecraft:plate_off_wood", "minecraft:plate_on_stone", "minecraft:plate_off_stone"},
-		interval = 0.02,
-		chance = 1,
-		action = function(pos, node)
-			gsubs = {
-					"_on",
-					"_off"
-			}
-			for obj in core.objects_inside_radius(pos, 1)
-			do
-				if obj:is_player() or not node.name:find("stone") then
-					gsubs = {
-						"_off",
-						"_on"
-					}
-				end
-			end
-			core.swap_node(pos, {name = node.name:gsub(gsubs[1], gsubs[2]), param2 = node.param2})
-				mesecon["receptor"..gsubs[2]](pos, mesecon.rules.pplate)
+			mesecon["receptor"..gsubs[2]](pos, mesecon.rules.pplate)
 		end
 	})
 end
+core.register_abm({
+	label = "pressure plate logic",
+	nodenames = {"minecraft:plate_on_wood", "minecraft:plate_off_wood", "minecraft:plate_on_stone", "minecraft:plate_off_stone"},
+	interval = 0.002,
+	chance = 1,
+	action = function(pos, node)
+		gsubs = {
+				"_on",
+				"_off"
+		}
+		for obj in core.objects_inside_radius(pos, 1)
+		do
+			if obj:is_player() or not node.name:find("stone") then
+				gsubs = {
+					"_off",
+					"_on"
+				}
+			end
+		end
+		core.swap_node(pos, {name = node.name:gsub(gsubs[1], gsubs[2]), param2 = node.param2})
+		if node.name:find(gsubs[1]) then
+			local S = core.get_translator("sapphire")
+			core.sound_play("pplate_step"..gsubs[2],{
+				pos = pos,
+				max_hear_distance = 4,
+				description = S("Pressure Plate Clicks")
+			}, true)
+		end
+		if mesecon then
+			mesecon["receptor"..gsubs[2]](pos, mesecon.rules.pplate)
+		end
+	end
+})
 -- snow and grass
 --- for frigidfields mapgen
 core.register_abm({
@@ -270,12 +300,12 @@ core.register_abm({
 	neighbors = "minecraft:flame_ingot",
 	interval = 0.1,
 	chance = 1,
-	action = function(pos)
-	if core.get_node(vector.offset(pos, 0, 1, 0))["name"] == "minecraft:flame_ingot" then
-	core.set_node(pos, {
-		name = "flowers:frozenlily"
-	})
-	end
+		action = function(pos)
+		if core.get_node(vector.offset(pos, 0, 1, 0))["name"] == "minecraft:flame_ingot" then
+		core.set_node(pos, {
+			name = "flowers:frozenlily"
+		})
+		end
 	end
 })
 --- for gameplay
@@ -286,12 +316,17 @@ core.register_abm({
 	chance = 2,
 	action = function(pos)
 	core.add_particle({
-		pos = vector.offset(pos, math.random(-1,1), math.random(-1,1), math.random(-1,1)),
-		velocity = {
-			x = 0, y = -0.5 * math.random(1, 1.5), z = 0
+		pos = vector.offset(pos, math.random(-5,5) / 10, math.random(-10,0) / 10, math.random(-5,5) / 10),
+		jitter = {
+			min = vector.new(-1, 0, -1),
+			max = vector.new(1, 0, 1),
+			bias = 0
 		},
-		expirationtime = 8 * math.random(0.3, 1),
-		size = 3.0 * math.random(0.8, 1),
+		velocity = {
+			x = 0, y = -0.05 * math.random(10, 15), z = 0
+		},
+		expirationtime = 0.8 * math.random(3, 10),
+		size = 0.3 * math.random(8, 10),
 		texture = "mobs_sand_particles.png^[hsl:0:-100:75"
 	})
 	end
