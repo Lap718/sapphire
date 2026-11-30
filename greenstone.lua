@@ -152,11 +152,60 @@ add.override("minecraft:button_off", "on_rightclick", function(pos)
 		end
 	end)
 end)
+add.exchange("minecraft:stone", "minecraft:button_off")
+--- levers
+local torches = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_wall"}
+for _, torch in ipairs(torches)
+do
+	local lever = torch:gsub("greenstone_torch", "lever")
+	add.clone(torch, lever)
+	if lever:find("off") then
+		add.override(lever, "tiles", {terrain(96)})
+	else
+		add.override(lever, "tiles", {terrain(96).."^[colorize:#1BFE58:128"})
+	end
+	add.override(lever, "description", "Lever")
+	add.drop(lever, "minecraft:lever_on_floor")
+	add.invimage(lever, terrain(96))
+	add.override(lever, "wield_image", terrain(96))
+	add.override(lever, "on_rightclick", function(pos, node)
+		if node.name:find("on") then
+			newstate = "off"
+			state = "on"
+		else
+			newstate = "on"
+			state = "off"
+		end
+		core.set_node(pos, {name = node.name:gsub(state, newstate), param2 = node.param2})
+		if mesecon then
+			mesecon["receptor_"..newstate](pos, mesecon.rules.pplate)
+		end
+	end)
+end
+core.register_craft({
+	output = "minecraft:lever_on_floor",
+	recipe = {
+		{"minecraft:stick"},
+		{"minecraft:cobble"}
+	}
+})
 -- mesecons compatibility
-add.msc.receive("minecraft:plate_on_wood", "minecraft:plate_off_wood", "pplate")
-add.msc.receive("minecraft:plate_on_stone", "minecraft:plate_off_stone", "pplate")
-add.msc.conduct("minecraft:greenstone_on", "minecraft:greenstone")
-add.msc.receive("minecraft:lightstone_ore", "minecraft:greenstone_ore")
-add.msc.receive("minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_off_floor")
-add.msc.receive("minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_wall")
-add.msc.receive("minecraft:button_on", "minecraft:button_off", "alldirs")
+local further_rules = {
+	{x=0,y=2,z=0},
+	{x=0,y=-2,z=0},
+	{x=-2,y=0,z=0},
+	{x=2,y=0,z=0},
+	{x=0,y=0,z=-2},
+	{x=0,y=0,z=2},
+}
+if mesecon then
+	add.msc.receive("minecraft:plate_on_wood", "minecraft:plate_off_wood", "pplate")
+	add.msc.receive("minecraft:plate_on_stone", "minecraft:plate_off_stone", "pplate")
+	add.msc.conduct("minecraft:greenstone_on", "minecraft:greenstone", mesecon.merge_rule_sets(mesecon.rules.default, further_rules))
+	add.msc.receive("minecraft:lightstone_ore", "minecraft:greenstone_ore")
+	add.msc.receive("minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_off_floor")
+	add.msc.receive("minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_wall")
+	add.msc.receive("minecraft:lever_on_floor", "minecraft:lever_off_floor", mesecon.merge_rule_sets(mesecon.rules.pplate, further_rules))
+	add.msc.receive("minecraft:lever_on_wall", "minecraft:lever_off_wall", mesecon.merge_rule_sets(mesecon.rules.pplate, further_rules))
+	add.msc.receive("minecraft:button_on", "minecraft:button_off", mesecon.merge_rule_sets(mesecon.rules.pplate, further_rules))
+end

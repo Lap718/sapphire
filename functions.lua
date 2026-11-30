@@ -157,11 +157,17 @@ do
 			on = on,
 			off = off
 		}
-		ruleset = mesecon.rules[rules] or mesecon.rules.default
-		if type(rules) ~= "string" then
-			ruleset = rules
-		end
 		if mesecon then
+			ruleset = mesecon.rules[rules] or mesecon.rules.default
+			if type(rules) == "table" then
+				ruleset = rules
+			end
+			local oldruleset = ruleset
+			ruleset = {}
+			for num, rule in ipairs(oldruleset)
+			do
+				ruleset[num] = rule
+			end
 			for state, node in pairs(states)
 			do
 				local msctable = core.registered_nodes[node].mesecons or {}

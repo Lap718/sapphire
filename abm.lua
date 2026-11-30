@@ -42,8 +42,8 @@ core.register_abm({
 -- greenstone
 --- placement
 core.register_abm({
-	label = "greenstone torch placement",
-	nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_off_wall"},
+	label = "wallmounted greenstone placement",
+	nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:greenstone_torch_off_floor", "minecraft:greenstone_torch_off_wall", "minecraft:lever_on_floor", "minecraft:lever_on_wall", "minecraft:lever_off_floor", "minecraft:lever_off_wall"},
 	interval = 0.1,
 	chance = 1,
 	action = function(pos, node)
@@ -55,14 +55,13 @@ core.register_abm({
 		else
 			core.swap_node(pos, {name = node.name:gsub("wall", "floor"), param2 = 1})
 		end
-		
 	end
 })
 --- logic
 core.register_abm({
 	label = "greenstone particles",
 	nodenames = {"minecraft:greenstone_torch_on_floor", "minecraft:greenstone_torch_on_wall", "minecraft:lightstone_ore"},
-	interval = 0.01,
+	interval = 1,
 	chance = 1,
 	action = function(pos, node)
 		core.add_particle({
