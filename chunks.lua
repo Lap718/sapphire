@@ -1,15 +1,18 @@
 -- define tables
 chunknames = {
-	"BA",
-	"FE",
-	"GE",
-	"IL",
-	"MU",
-	"RU",
-	"TU",
-	"SU",
-	"YA"
+	{"B","C","AE§"},
+	{"D","F","EA§"},
+	{"G","H","IE§"},
+	{"J","K","L"},
+	{"M","N","OE§"},
+	{"P","Q","R"},
+	{"S","T","YU§"},
+	{"V","W","X"},
+	{"Y","Z","UE§"}
 }
+chunknames[0] = {"BL","CH","CL","FL","FR","GL","GY","KL","KR","BR","BL","PR","RL","ST","SL","VY","XY","ZY","MR"}
+local vowels = {"A","E","I","O","U"}
+chunknames["-"] = {"-§","'§"}
 chunknameids = {}
 -- give the hud element
 core.register_on_joinplayer(function(player)
@@ -38,16 +41,21 @@ core.register_on_joinplayer(function(player)
 add.playerstep(function(dtime, player)
 	local seed = math.random(-99, 99)
 	math.randomseed(math.floor(player:get_pos().x / 16) + math.floor(player:get_pos().z / 16))
-	x = ((math.floor(player:get_pos().x / 16) * math.random(-1, 3)).. ""):gsub("-", "KA")
-	z = (math.floor(player:get_pos().z / 16)* math.random(-1, 3)) .. ""
-	math.randomseed(seed)
-	for num, syllable in ipairs(chunknames)
+	local spwnlvl = math.floor(((core.get_spawn_level(player:get_pos().x, player:get_pos().z) or 3)/28) + 0.5)
+	x = (math.floor(player:get_pos().x / 16) * math.random(spwnlvl*-1,spwnlvl).. ""):gsub("-", "KA")
+	z = math.floor(player:get_pos().z / 16) * math.random(spwnlvl*-1,spwnlvl).. ""
+	for num, syllables in pairs(chunknames)
 	do
+	local syllable = syllables[math.random(1, #syllables)]
+	if not syllable:find("§") then
+		syllable = syllable..vowels[math.random(1,5)]
+	else
+		syllable = syllable:gsub("§", "")
+	end
 	x = x:gsub(num.."", syllable)
-	x = x:gsub("0", "HA")
-	z = z:gsub("0", "HU")
 	z = z:gsub(num.."", syllable)
 	end
+	math.randomseed(seed)
 	player:hud_change(chunknameids[player:get_player_name()], "text", x..z)
 	x = nil
 	z = nil

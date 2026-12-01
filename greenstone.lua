@@ -1,3 +1,11 @@
+local further_rules = {
+	{x=0,y=2,z=0},
+	{x=0,y=-2,z=0},
+	{x=-2,y=0,z=0},
+	{x=2,y=0,z=0},
+	{x=0,y=0,z=-2},
+	{x=0,y=0,z=2},
+}
 -- add green stone
 --- greenstone dust
 add.sand("minecraft:greenstone", "Greenstone", {terrain(85).."^[transformR90", "("..terrain(84).."^(greenstone_curve.png^[makealpha:255,255,255))^[makealpha:0,0,0", "("..terrain(84).."^(greenstone_t_junction.png^[makealpha:255,255,255))^[makealpha:0,0,0", terrain(84)})
@@ -127,7 +135,7 @@ add.unbreaking("minecraft:button_on")
 add.drop("minecraft:button_on", "minecraft:button_off")
 add.override("minecraft:button_off", "on_rightclick", function(pos)
 	local node = core.get_node(pos) or {param2=1}
-	local ruleset = mesecon.merge_rule_sets(mesecon.rules.wallmounted_get(node), vector.multiply(core.wallmounted_to_dir(node.param2), -2))
+	local ruleset = mesecon.merge_rule_sets(mesecon.rules.pplate, further_rules)
 	local S = core.get_translator("sapphire")
 	core.set_node(pos, {name = "minecraft:button_on", param2 = node.param2})
 	core.sound_play("pplate_step_on",{
@@ -178,7 +186,7 @@ do
 		end
 		core.set_node(pos, {name = node.name:gsub(state, newstate), param2 = node.param2})
 		if mesecon then
-			mesecon["receptor_"..newstate](pos, mesecon.rules.pplate)
+			mesecon["receptor_"..newstate](pos, mesecon.merge_rule_sets(mesecon.rules.pplate, further_rules))
 		end
 	end)
 end
@@ -190,14 +198,6 @@ core.register_craft({
 	}
 })
 -- mesecons compatibility
-local further_rules = {
-	{x=0,y=2,z=0},
-	{x=0,y=-2,z=0},
-	{x=-2,y=0,z=0},
-	{x=2,y=0,z=0},
-	{x=0,y=0,z=-2},
-	{x=0,y=0,z=2},
-}
 if mesecon then
 	add.msc.receive("minecraft:plate_on_wood", "minecraft:plate_off_wood", "pplate")
 	add.msc.receive("minecraft:plate_on_stone", "minecraft:plate_off_stone", "pplate")
