@@ -13,7 +13,6 @@ S = core.get_translator("sapphire")
 local scripts = {
 	"functions",
 	"quads",
-	"greenstone",
 	"dyes",
 	"wool",
 	"obsidian",
@@ -29,7 +28,8 @@ local scripts = {
 	"biomes",
 	"flowers",
 	"chat",
-	"wood"
+	"wood",
+	"greenstone"
 }
 for _, name in ipairs(scripts) do
 dofile(path..name..".lua")

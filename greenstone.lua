@@ -10,6 +10,7 @@ local further_rules = {
 --- greenstone dust
 add.sand("minecraft:greenstone", "Greenstone", {terrain(85).."^[transformR90", "("..terrain(84).."^(greenstone_curve.png^[makealpha:255,255,255))^[makealpha:0,0,0", "("..terrain(84).."^(greenstone_t_junction.png^[makealpha:255,255,255))^[makealpha:0,0,0", terrain(84)})
 add.nodebox("minecraft:greenstone", { type = "fixed", fixed = { {-0.5, -0.5, -0.5, 0.5, -0.38, 0.5} } })
+add.group("minecraft:greenstone", "greenstone")
 add.drawtype("minecraft:greenstone", "raillike")
 add.invimage("minecraft:greenstone", item(40) .."^[colorize:green:128^[contrast:64")
 add.override("minecraft:greenstone", "wield_image", item(40) .."^[colorize:green:128^[contrast:64")
@@ -20,6 +21,7 @@ add.glow("minecraft:greenstone_on", 5)
 add.drop("minecraft:greenstone_on", "minecraft:greenstone")
 --- greenstone & lightstone ores
 add.ore("minecraft:greenstone", "Greenstone Ore", {terrain(51)}, "minecraft:stone", 30)
+add.group("minecraft:greenstone_ore", "greenstone")
 add.clone("minecraft:greenstone_ore", "minecraft:lightstone_ore")
 add.drop("minecraft:lightstone_ore", "minecraft:greenstone_ore")
 add.glow("minecraft:lightstone_ore", 5)
@@ -53,6 +55,7 @@ end)
 add.nici("minecraft:lightstone_ore")
 --- greenstone torches
 add.plant("minecraft:greenstone_torch_on_floor", "Greenstone Torch", terrain(99))
+add.group("minecraft:greenstone_torch_on_floor", "greentorch")
 add.glow("minecraft:greenstone_torch_on_floor", 7)
 add.group("minecraft:greenstone_torch_on_floor", "attached_node", 1)
 add.mesh("minecraft:greenstone_torch_on_floor", "mcnt_torch_floor.obj")
@@ -85,6 +88,7 @@ add.nodebox("minecraft:plate_off_wood", {
 		{-0.4375, -0.5000, -0.4375, 0.4375, -0.4375, 0.4375}
 	}
 })
+add.group("minecraft:plate_off_wood", "greenstone")
 add.group("minecraft:plate_off_wood", "attached_node", 1)
 add.clone("minecraft:plate_off_wood", "minecraft:plate_on_wood")
 add.nodebox("minecraft:plate_on_wood", {
@@ -114,6 +118,7 @@ core.register_craft({
 })
 --- button
 add.stone("minecraft:button_off", "Stone Button", {terrain(1)})
+add.group("minecraft:button_off", "greenstone")
 add.nodebox("minecraft:button_off", {
 	type = "fixed",
 	fixed = {
@@ -167,6 +172,8 @@ for _, torch in ipairs(torches)
 do
 	local lever = torch:gsub("greenstone_torch", "lever")
 	add.clone(torch, lever)
+	add.group(lever, "greentorch", 0)
+	add.group(lever, "greenstone")
 	if lever:find("off") then
 		add.override(lever, "tiles", {terrain(96)})
 	else
