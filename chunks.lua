@@ -41,7 +41,7 @@ core.register_on_joinplayer(function(player)
 	chunknametexts[player:get_player_name()] = {"ANO-NAMAN-ITO", 0}
 	end)
 add.playerstep(function(dtime, player)
-	local seed = math.random(-99, 99)
+	local seed = math.random(0, 65535)
 	local oldchunkname = chunknametexts[player:get_player_name()][1]
 	math.randomseed(math.floor(player:get_pos().x / 16) + math.floor(player:get_pos().z / 16))
 	local spwnlvl = math.floor(((core.get_spawn_level(player:get_pos().x, player:get_pos().z) or 3)/28) + 0.5)
@@ -70,7 +70,7 @@ add.playerstep(function(dtime, player)
 	if chunknametexts[player:get_player_name()][1] ~= oldchunkname then
 		chunknametexts[player:get_player_name()][2] = 0
 	end
-	chunknametexts[player:get_player_name()][2] = chunknametexts[player:get_player_name()][2] + dtime
+	chunknametexts[player:get_player_name()][2] = chunknametexts[player:get_player_name()][2] + (dtime/2)
 		local number = math.floor((chunknametexts[player:get_player_name()][2] * 0xFF)+.5)
 		if number > 128 then
 			number = 128

@@ -37,3 +37,7 @@ sp_dashotbar (Use Hotbar as Dashbar) bool false
 # setting only applies to items that simply use a flat
 # texture when held.
 sp_items (3D Items) bool false
+
+# One block in the Hub is equivalent to this many 
+# blocks in  the World.
+sp_hub_size (Hub Size Factor) int 16

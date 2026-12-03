@@ -13,6 +13,14 @@ do
 	end)
 end
 core.register_craft({
+	output = "ethereal_bosses:flaming_sword",
+	recipe = {
+		{"minecraft:lava_bucket"},
+		{"ethereal_bosses:sword_obsidian"},
+	},
+	replacements = {{"minecraft:lava_bucket", "minecraft:bucket"}}
+})
+core.register_craft({
 	output = "mobs:leather 2",
 	recipe = {"minecraft:paper", "mobs_mc:rotten_flesh"},
 	type = "shapeless"
