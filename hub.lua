@@ -120,7 +120,8 @@ add.playerstep(function(dtime, player)
 		player:set_sky("chartreuse", "plain", {}, true)
 		player:hud_set_flags({
 			healthbar = false,
-			chat = false
+			chat = false,
+       minimap = false
 		})
 		--- fix missing hub
 		if player:get_pos()["y"] < -67 then
@@ -134,7 +135,8 @@ add.playerstep(function(dtime, player)
 		})
 		player:hud_set_flags({
 			healthbar = true,
-			chat = false
+			chat = false,
+       minimap = true
 		})
 	end
 end)
