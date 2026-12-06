@@ -363,15 +363,58 @@ core.register_abm({
 	label = "hub spawns when bedrock is broken",
 	nodenames = "air",
 	neighbors = "minecraft:bedrock",
-	without_neighbors = "minecraft:dw",
+	min_y = -62,
+	max_y = -62,
 	interval = 1.0,
 	chance = 1,
 	action = function(pos)
-	low = vector.offset(pos, 0, -4, 0)
+	local low = vector.offset(pos, 0, -4, 0)
 	if core.get_node(low)["name"] == "air" and core.get_node(vector.offset(pos, 1, 0, 1))["name"] == "minecraft:bedrock" then
 	math.randomseed(pos.x + pos.z % 99)
 	core.place_schematic(vector.offset(low, -3, 0, -3), core.get_modpath("sapphire").."/schematics/hub_room_"..math.random(1, 8) ..".mts")
 	end
+	end
+})
+core.register_abm({
+	label = "hub doors vanish",
+	nodenames = {"hub:deco_a","hub:deco_b","hub:deco_c","hub:deco_d"},
+	neighbors = "minecraft:dw",
+	interval = 1,
+	chance = 1,
+	max_y = -63,
+	action = function(pos)
+		local offsets = {
+				{-1,0},
+				{-1,1},
+				{-1,2},
+				{0.,2},
+				{1.,2},
+				{1.,1},
+				{1.,0},
+				{0.,0}
+		}
+		for _, nums in ipairs(offsets)
+		do
+			local offset = {}
+			if core.get_node(vector.offset(pos, 0,0,1))["name"] ~= "air" then
+				offset = {z=nums[1],x=0.0}
+			else
+				offset = {x=nums[1],z=0.0}
+			end
+			local airpos = vector.offset(pos, offset.x,nums[2],offset.z)
+			core.set_node(airpos, {name = "air"})
+		end
+	end
+})
+core.register_abm({
+	label = "hub doors auto-open",
+	nodenames = {"hub:hallway_n_top","hub:hallway_e_top","hub:hallway_w_top","hub:hallway_s_top"},
+	neighbors = "minecraft:dw",
+	interval = 1,
+	chance = 1,
+	max_y = -63,
+	action = function(pos, node)
+		core.registered_nodes[node.name].on_rightclick(pos)
 	end
 })
 -- plants
