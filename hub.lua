@@ -92,7 +92,7 @@ add.override("hub:entrance_a", "on_rightclick", function(pos, node, clicker)
 	end
 	clicker:set_pos({x = pos.x / hubsize, y = -64, z = pos.z / hubsize})
 	core.after(5, function()
-		core.set_node({x = math.floor(pos.x / hubsize) + 2, y = -65, z = math.floor(pos.z / hubsize) + 2}, {name = "hub:exit"})
+		core.set_node({x = math.floor(pos.x / hubsize), y = -65, z = math.floor(pos.z / hubsize)}, {name = "hub:exit", param2 = (core.get_node({x = math.floor(pos.x / hubsize), y = -65, z = math.floor(pos.z / hubsize)}).param2 + 1) % 4})
 		hubdoors[(math.floor(pos.x / hubsize) * hubsize)..(math.floor(pos.z / hubsize) * hubsize)] = pos
 	end)
 end)
@@ -100,10 +100,11 @@ add.override("hub:entrance", "stack_max", 64)
 --- decoration door (for mapmakers)
 add.door("hub:deco", "Hub Door (Decoration)", door("iron_door.png"), "iron_door_inv.png", "unknown", "unbreaking")
 --- exit door
-add.metal("hub:exit", "Hub Door (Exit)", {"iron_door.png"})
-add.nodebox("hub:exit", {type = "fixed", fixed = { {-0.5000, -0.5000, -0.5000, 0.5000, 1.500, 0.5000}} })
-add.mesh("hub:exit", "alphaver_diagonal_door.obj")
-add.fallthrough("hub:exit")
+add.metal("hub:exit", "Hub Door (Exit)", {{name=door("iron_door.png"),backface_culling=true}})
+add.rotate("hub:exit","4dir")
+add.nodebox("hub:exit", core.registered_nodes["minecraft:door_a"].selection_box)
+add.mesh("hub:exit", "mcnt_door_a.obj")
+add.unbreaking("hub:exit")
 add.override("hub:exit", "on_rightclick", function(pos, node, clicker)
 	local privs = core.get_player_privs(clicker:get_player_name())
 	privs.shout = true
@@ -117,6 +118,7 @@ add.override("hub:exit", "on_rightclick", function(pos, node, clicker)
 			core.set_node(ppos, {name = "hub:entrance_a"})
 		core.check_for_falling(ppos)
 		end)
+		core.set_node(pos, {name = node.name, param2 = (node.param2 + 1) % 4})
 	end
 end)
 -- hub logic playerstep
@@ -129,7 +131,7 @@ add.playerstep(function(dtime, player)
 		player:hud_set_flags({
 			healthbar = false,
 			chat = false,
-      minimap = false
+			minimap = false
 		})
 		--- fix missing hub
 		if player:get_pos()["y"] < -67 then
@@ -144,7 +146,7 @@ add.playerstep(function(dtime, player)
 		player:hud_set_flags({
 			healthbar = true,
 			chat = false,
-      minimap = true
+			minimap = true
 		})
 	end
 end)
