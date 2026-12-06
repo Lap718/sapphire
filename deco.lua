@@ -1,6 +1,8 @@
+-- actually register these decos
 add.stone("minecraft:dbg1", "DEBUG", {terrain(150)})
 add.stone("minecraft:dw", "Dimension Wall", {terrain(149)})
 add.grass("minecraft:path", "Grass Path", {terrain(228), terrain(2), terrain(229)})
+add.sand("minecraft:salt", "Salt Block", {terrain(170),terrain(170),terrain(169)})
 add.gravel("minecraft:df", "Dimension Floor", {terrain(148)})
 add.stone("minecraft:slatebricks", "Slate Bricks", {terrain2(6)})
 add.stone("minecraft:slatebeacon", "Slate Beacon", {terrain2(7)})
@@ -21,6 +23,7 @@ add.override("alphaver:recruit", "collision_box", { 	type = "fixed", 	fixed = { 
 add.override("alphaver:recruit", "on_punch", function(pos)
 	core.set_node(pos, {name = "air"})
 end) 
+--- unbreaking
 local unbreaking = {
 	"minecraft:dw",
 	"minecraft:df",
@@ -32,6 +35,20 @@ for num, name in ipairs(unbreaking)
 do
 	add.unbreaking(name)
 end
+-- make these things obtainable
+--- mapgen
+core.register_decoration({
+	deco_type = "simple",
+	place_on = "group:crumbly",
+	decoration = "minecraft:salt",
+	sidelen = 16,
+	height_max = 4,
+	height_min = 2,
+	fill_ratio = .002,
+	y_min = -14,
+	y_max = 56,
+})
+--- recipes
 local recipes = {
 	stoneblock = {
 		{"minecraft:stone", "minecraft:stone"},

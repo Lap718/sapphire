@@ -1,18 +1,17 @@
 -- define tables
 chunknames = {
-	{"B","C","AE§"},
-	{"D","F","EA§"},
-	{"G","H","IE§"},
-	{"J","K","L"},
-	{"M","N","OE§"},
-	{"P","Q","R"},
-	{"S","T","YU§"},
-	{"V","W","X"},
-	{"Y","Z","UE§"}
+	{"AK","AGAS","BAR"},
+	{"ESE","AN","MU"},
+	{"GIR","HI","IRU"},
+	{"KA","JA","LUG"},
+	{"MIS","MAT","NIN"},
+	{"PAH","PON","MA"},
+	{"TAV","UD","USU"},
+	{"NEN","TSU","YARI"},
+	{"YORU","YA","YUME"}
 }
-chunknames[0] = {"BL","CH","CL","FL","FR","GL","GY","KL","KR","BR","BL","PR","RL","ST","SL","VY","XY","ZY","MR"}
-local vowels = {"A","E","I","O","U"}
-chunknames["%-"] = {"-§","'§"}
+chunknames[0] = {"NGI","VY","AMTU","KII","MUI","RUU","SIE","UUN","AO"}
+chunknames["%-"] = {"-","'"}
 chunknameids = {}
 chunknametexts = {}
 -- give the hud element
@@ -56,11 +55,6 @@ add.playerstep(function(dtime, player)
 	for num, syllables in pairs(chunknames)
 	do
 	local syllable = syllables[math.random(1, #syllables)]
-	if not syllable:find("§") then
-		syllable = syllable..vowels[math.random(1,5)]
-	else
-		syllable = syllable:gsub("§", "")
-	end
 	x = x:gsub(num.."", syllable)
 	z = z:gsub(num.."", syllable)
 	end

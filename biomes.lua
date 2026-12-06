@@ -7,10 +7,10 @@ core.register_biome({
 	depth_filler = 3,
 	node_riverbed = "minecraft:gravel",
 	depth_riverbed = 1,
-	y_min = -14,
-	y_max = 56,
+	y_min = 8,
+	y_max = 8,
 	heat_point = 62.0,
-	humidity_point = 13
+	humidity_point = 22
 })
 --- decorations
 core.register_decoration({
@@ -75,7 +75,7 @@ core.register_biome({
 	y_max = 2000,
 	y_min = 40,
 	heat_point = 21,
-	humidity_point = 95
+	humidity_point = 52
 })
 core.register_biome({
 	name = "frigidforest",
@@ -85,10 +85,10 @@ core.register_biome({
 	depth_filler = 3,
 	node_riverbed = "minecraft:snow",
 	depth_riverbed = 3,
-	y_max = 12,
+	y_max = 5,
 	y_min = 0,
-	heat_point = 28,
-	humidity_point = 95
+	heat_point = 21,
+	humidity_point = 52
 })
 core.register_biome({
 	name = "grassyforest",
@@ -98,19 +98,19 @@ core.register_biome({
 	depth_filler = 3,
 	node_riverbed = "minecraft:gravel",
 	depth_riverbed = 3,
-	y_max = 12,
-	y_min = 0,
-	heat_point = 30,
-	humidity_point = 30
+	y_max = 6,
+	y_min = 4,
+	heat_point = 22,
+	humidity_point = 52
 })
 core.register_decoration({
 	deco_type = "schematic",
 	place_on = "minecraft:grass",
 	schematic = core.get_modpath("mcnt_trees").."/schematics/tree_large.mts",
 	sidelen = 16,
-	fill_ratio = .08,
-	y_min = -14,
-	y_max = 16,
+	fill_ratio = .04,
+	y_min = 4,
+	y_max = 6,
 	biomes = {
 		"forest"
 	}
@@ -121,8 +121,8 @@ core.register_decoration({
 	decoration = "minecraft:mushroom",
 	sidelen = 16,
 	fill_ratio = 0.09,
-	y_min = 0,
-	y_max = 15,
+	y_min = 4,
+	y_max = 6,
 	biomes = {
 		"forest"
 	}
@@ -133,8 +133,8 @@ core.register_decoration({
 	decoration = "flowers:bush",
 	sidelen = 16,
 	fill_ratio = 0.01,
-	y_min = 0,
-	y_max = 5,
+	y_min = 4,
+	y_max = 6,
 	biomes = {
 		"forest"
 	}
