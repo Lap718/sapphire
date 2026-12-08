@@ -3,6 +3,7 @@ add.stone("minecraft:dbg1", "DEBUG", {terrain(150)})
 add.stone("minecraft:dw", "Dimension Wall", {terrain(149)})
 add.grass("minecraft:path", "Grass Path", {terrain(228), terrain(2), terrain(229)})
 add.sand("minecraft:salt", "Salt Block", {terrain(170),terrain(170),terrain(169)})
+add.item("minecraft:bowl_salt", "Granular Salt", item(71).."^granular_salt.png")
 add.gravel("minecraft:df", "Dimension Floor", {terrain(148)})
 add.stone("minecraft:slatebricks", "Slate Bricks", {terrain2(6)})
 add.stone("minecraft:slatebeacon", "Slate Beacon", {terrain2(7)})
@@ -84,7 +85,9 @@ local recipes = {
 		{"minecraft:paper", "minecraft:paper"},
 		{"minecraft:paper", "mobs:leather"}
 	},
-	
+	["bowl_salt 4"] = {
+		{"minecraft:salt"}
+	}
 }
 if core.settings:get_bool("sp_craft_paths", false) == true then
 	recipes["path"] = {
