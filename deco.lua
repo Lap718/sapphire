@@ -2,7 +2,9 @@
 add.stone("minecraft:dbg1", "DEBUG", {terrain(150)})
 add.stone("minecraft:dw", "Dimension Wall", {terrain(149)})
 add.grass("minecraft:path", "Grass Path", {terrain(228), terrain(2), terrain(229)})
+add.glass("minecraft:window", "Fortified Glass", {terrain(145)})
 add.sand("minecraft:salt", "Salt Block", {terrain(170),terrain(170),terrain(169)})
+add.stone("minecraft:saltbricks", "Salt Bricks", {terrain2(47)})
 add.item("minecraft:bowl_salt", "Granular Salt", item(71).."^granular_salt.png")
 add.gravel("minecraft:df", "Dimension Floor", {terrain(148)})
 add.stone("minecraft:slatebricks", "Slate Bricks", {terrain2(6)})
@@ -24,6 +26,15 @@ add.override("alphaver:recruit", "collision_box", { 	type = "fixed", 	fixed = { 
 add.override("alphaver:recruit", "on_punch", function(pos)
 	core.set_node(pos, {name = "air"})
 end) 
+--- dyables
+for num, name in ipairs(colours)
+do
+
+	add.glass("minecraft:".. name:lower() .."_window", "Fortified "..name.." Glass", {terrain(116 + num)})
+	add.cloth("minecraft:wool_"..name:lower(), "Wool", {terrain(164+num)})
+	add.override("minecraft:wool_"..name:lower(), "description", S("@1 Wool", S(name)))
+
+end
 --- unbreaking
 local unbreaking = {
 	"minecraft:dw",
@@ -32,7 +43,7 @@ local unbreaking = {
 	"minecraft:df_yellow",
 	"alphaver:recruit"
 }
-for num, name in ipairs(unbreaking)
+for _, name in ipairs(unbreaking)
 do
 	add.unbreaking(name)
 end
@@ -87,6 +98,20 @@ local recipes = {
 	},
 	["bowl_salt 4"] = {
 		{"minecraft:salt"}
+	},
+	["saltbricks 4"] = {
+		{"minecraft:bowl_salt", "minecraft:bowl_salt"},
+		{"minecraft:bowl_salt", "minecraft:bowl_salt"}
+	},
+	["window 2"] = {
+		{"", "minecraft:cobble", ""},
+		{"minecraft:cobble", "minecraft:glass", "minecraft:cobble"},
+		{"", "minecraft:cobble", ""}
+	},
+	["window 8"] = {
+		{"minecraft:glass", "minecraft:obsidian", "minecraft:glass"},
+		{"minecraft:obsidian", "minecraft:obsidian", "minecraft:obsidian"},
+		{"minecraft:glass", "minecraft:obsidian", "minecraft:glass"}
 	}
 }
 if core.settings:get_bool("sp_craft_paths", false) == true then
@@ -96,10 +121,33 @@ if core.settings:get_bool("sp_craft_paths", false) == true then
 		{"minecraft:dirt"}
 	}
 end
+---- recipes for dyable items
+for num, name in ipairs(colours) 
+do
+	recipes["wool_"..name:lower()] = {{"dyes:dye_" .. name:lower(), "minecraft:wool"}}
+	recipes[name:lower() .."_window"] = {{"minecraft:window", "dyes:dye_"..name:lower()}}
+end
 for output, recipe in pairs(recipes)
 do
 	core.register_craft({
 		output = "minecraft:"..output,
 		recipe = recipe
 	})
+end
+-- aliases
+local aliases = {
+	windowblocks = {
+		"window",
+		"blue_window",
+		"pink_window",
+		"black_window",
+		"green_window"
+	}
+}
+for old, names in pairs(aliases)
+do
+	for _, name in ipairs(names)
+	do
+		core.register_alias(old..":"..name, "minecraft:"..name)
+	end
 end

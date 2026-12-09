@@ -193,6 +193,11 @@ do
 			state = "off"
 		end
 		core.set_node(pos, {name = node.name:gsub(state, newstate), param2 = node.param2})
+		core.sound_play("lever_pull",{
+			pos = pos,
+			max_hear_distance = 4,
+			description = "Lever Pulled"
+		}, true)
 		if mesecon then
 			mesecon["receptor_"..newstate](pos, mesecon.merge_rule_sets(mesecon.rules.pplate, further_rules))
 		end

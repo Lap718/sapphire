@@ -407,6 +407,31 @@ core.register_abm({
 	end
 })
 core.register_abm({
+	label = "hub doors cleanup",
+	nodenames = "hub:exit",
+	interval = 1,
+	chance = 1,
+	max_y = -63,
+	action = function(pos)
+		local where = {
+			["minecraft:df"] = {
+				-1
+			},
+			air = {
+				1,
+				2
+			}
+		}
+		for node, nums in pairs(where)
+		do
+			for _, height in ipairs(nums)
+			do
+				core.set_node(vector.offset(pos,0,height,0), {name = node})
+			end
+		end
+	end
+})
+core.register_abm({
 	label = "hub doors auto-open",
 	nodenames = {"hub:hallway_n_top","hub:hallway_e_top","hub:hallway_w_top","hub:hallway_s_top"},
 	neighbors = "minecraft:dw",

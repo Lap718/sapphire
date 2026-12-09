@@ -96,7 +96,6 @@ add.override("hub:entrance_a", "on_rightclick", function(pos, node, clicker)
 		hubdoors[(math.floor(pos.x / hubsize) * hubsize)..(math.floor(pos.z / hubsize) * hubsize)] = pos
 	end)
 end)
-add.override("hub:entrance", "stack_max", 64)
 --- decoration door (for mapmakers)
 add.door("hub:deco", "Hub Door (Decoration)", door("iron_door.png"), "iron_door_inv.png", "unknown", "unbreaking")
 --- exit door

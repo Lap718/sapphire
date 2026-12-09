@@ -12,9 +12,7 @@ toolGroups = {
 S = core.get_translator("sapphire")
 local scripts = {
 	"functions",
-	"quads",
 	"dyes",
-	"wool",
 	"obsidian",
 	"plants",
 	"qol",
@@ -24,9 +22,8 @@ local scripts = {
 	"hub",
 	"moves",
 	"chunks",
-	"plates",
+	"misc",
 	"biomes",
-	"flowers",
 	"chat",
 	"wood",
 	"greenstone"

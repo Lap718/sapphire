@@ -1,3 +1,4 @@
+-- calm plates with no pressure
 local plates = {
 	Solar = terrain(62),
 	Denial = terrain(63),
@@ -29,3 +30,6 @@ add.glow("alphaver:plate_"..name:lower(), 11)
 add.drawtype("alphaver:plate_"..name:lower(), "signlike")
 add.rotate("alphaver:plate_"..name:lower(), "wallmounted")
 end
+-- pear
+add.item("minecraft:pear", "Pear", "pear.png")
+add.override("minecraft:pear", "on_use", core.item_eat(3))

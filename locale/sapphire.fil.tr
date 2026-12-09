@@ -16,9 +16,10 @@ Blue=Asul
 Green=Berde
 Black=Itim
 Pink=Pink
+@1 Wool=Kulay-@1 na Wool
 Salt Block=Bloke ng Asin
 Granular Salt=Asin
-Dye= na Pangulay
+ Dye= na Pangulay
 ## building blocks
 Grass Path=Daanan ng Damo
 Shelf=Lalagyan ng Libro (Walang Laman)
@@ -53,8 +54,10 @@ Gold Infused Waterlily=Halaman na May Ginto
 @1 Log=@1
 @1 Leaves=mga Dahon ng @1
 @1 Planks=mga Tabla ng @1
-Pillar (Wooden)=Haligi (Kahoy)
 Pillar (@1)=Haligi (@1)
+#### oak
+Pillar (Wooden)=Haligi (Kahoy)
+Oak Leaves=Mga Dahon
 ## frigid things
 Snow=Niyebe
 Snow Layer=Niyebe na nasa Sahig

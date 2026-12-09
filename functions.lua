@@ -13,17 +13,17 @@ end
 -- remove the build limit by making layer_to_y(128) return 3100
 local old_to_y = layer_to_y
 function layer_to_y(height)
-	if height == 128 then
-		height = 3162
-	end
-	return old_to_y(height)
+if height == 128 then
+height = 3162
+end
+return old_to_y(height)
 end
 -- function to escape texture modifiers
 function texcape(tex)
-	tex = tex:gsub("%^", [[\^]])
-	tex = tex:gsub("%[", [[\[]])
-	tex = tex:gsub("([%(%)])", [[\%1]])
-	return tex
+tex = tex:gsub("%^", [[\^]])
+tex = tex:gsub("%[", [[\[]])
+tex = tex:gsub("([%(%)])", [[\%1]])
+return tex
 end
 -- function to apply(, assuming it doesn't have invisible color,) another texture's alpha onto a texture
 function alphacutout(source, destination)
@@ -109,6 +109,11 @@ add.group = function(name, group, value)
 if not value then
 value = 2
 end
+add.dropchance = function(name, item, rarity)
+	local drop = core.registered_nodes[name].drop or {max_items = 1, items = {}}
+	table.insert(drop.items, math.floor((#drop.items / 2) + 0.5) + 1, {rarity=rarity,items=item})
+	add.drop(name, drop)
+end
 local node = core.registered_nodes[name] or {
 	groups = {}}
 local groups = node.groups
@@ -119,7 +124,7 @@ core.override_item(name, {
 value = nil
 end
 add.nici = function(name)
-	add.group(name, "not_in_creative_inventory", 1)
+add.group(name, "not_in_creative_inventory", 1)
 end
 add.fallthrough = function(name)
 add.override(name, "walkable", false)
@@ -152,41 +157,41 @@ local msctypes = {
 add.msc = {}
 for short, long in pairs(msctypes)
 do
-	add.msc[short] = function(on, off, rules)
-		local states = {
-			on = on,
-			off = off
-		}
-		if mesecon then
-			ruleset = mesecon.rules[rules] or mesecon.rules.default
-			if type(rules) == "table" then
-				ruleset = rules
-			end
-			local oldruleset = ruleset
-			ruleset = {}
-			for num, rule in ipairs(oldruleset)
-			do
-				ruleset[num] = rule
-			end
-			for state, node in pairs(states)
-			do
-				local msctable = core.registered_nodes[node].mesecons or {}
-				msctable[long] = msctable[long] or {}
-				msctable[long].state = mesecon.state[state]
-				msctable[long].onstate = on
-				msctable[long].offstate = off
-				msctable[long].rules = ruleset
-				ruleset = nil
-				add.override(node, "mesecons", msctable)
-			end
-		end
-	end
+add.msc[short] = function(on, off, rules)
+local states = {
+	on = on,
+	off = off
+}
+if mesecon then
+ruleset = mesecon.rules[rules] or mesecon.rules.default
+if type(rules) == "table" then
+ruleset = rules
+end
+local oldruleset = ruleset
+ruleset = {}
+for num, rule in ipairs(oldruleset)
+do
+ruleset[num] = rule
+end
+for state, node in pairs(states)
+do
+local msctable = core.registered_nodes[node].mesecons or {}
+msctable[long] = msctable[long] or {}
+msctable[long].state = mesecon.state[state]
+msctable[long].onstate = on
+msctable[long].offstate = off
+msctable[long].rules = ruleset
+ruleset = nil
+add.override(node, "mesecons", msctable)
+end
+end
+end
 end
 ---- functions that register new items with some special properties
 add.clone = function(name, newname)
-	local def = {}
+local def = {}
 for key, value in pairs(core.registered_nodes[name]) do
-	def[key] = value
+def[key] = value
 end
 core.register_node(":"..newname, def)
 end
@@ -212,10 +217,12 @@ add.invimage(name, tile)
 add.waving(name, waving)
 add.drawtype(name, "plantlike")
 end
-add.leaves = function(name, description, fancy, simple)
+add.leaves = function(name, description, fancy, simple, sapling)
 add.grass(name, description, {
 	"("..fancy..")^("..simple.."^[opacity:1)"
 })
+add.dropchance(name, {"minecraft:pear"}, 3)
+add.dropchance(name, {sapling}, 2)
 add.group(name, "fleshy")
 add.light(name)
 add.waving(name, 2)
@@ -226,21 +233,22 @@ core.register_abm({
 	interval = 10,
 	chance = 4,
 	action = function(pos)
-		pnum = math.random(1, 3)
-		core.add_particle({
-			pos = vector.offset(pos, math.random(-5,5) / 10, math.random(-10,0) / 10, math.random(-5,5) / 10),
-			velocity = {
-				x = 0, y = -5 * math.random(2, 15) / 100, z = 0
-			},
-			expirationtime = 10,
-			size = 0.3 * math.random(8, 10),
-			jitter = {
-				min = vector.new(-1, 0, -1),
-				max = vector.new(1, 0, 1),
-				bias = 0
-			},
-			texture = "("..simple.."^[resize:1x1)^[contrast:0:-64^[overlay:leaf_"..pnum..".png^[makealpha:0,0,0"
-		})
+	pnum = math.random(1, 3)
+	core.add_particle({
+		pos = vector.offset(pos, math.random(-5,5) / 10, math.random(-10,0) / 10, math.random(-5,5) / 10),
+		velocity = {
+			x = 0, y = -5 * math.random(2, 15) / 100, z = 0
+		},
+		collisiondetection = true,
+		expirationtime = 10,
+		size = 0.3 * math.random(8, 10),
+		jitter = {
+			min = vector.new(-1, 0, -1),
+			max = vector.new(1, 0, 1),
+			bias = 0
+		},
+		texture = "("..simple.."^[resize:1x1)^[contrast:0:-64^[overlay:leaf_"..pnum..".png^[makealpha:0,0,0"
+	})
 	end
 })
 end
@@ -252,13 +260,22 @@ core.register_craft({
 	output = new
 })
 end
-add.stairs = function(name, description, tiles, material, full)
+add.stairs = function(name, description, tiles, material, full, base)
+base = base or full
 local desc = core.translate("sapphire", description)
 add[material](name.."_slab", S("@1 Slab", desc), tiles)
 add.nodebox(name.."_slab", {
 	type = "fixed", fixed = {
 		{
 			-0.5000, -0.5000, -0.5000, 0.5000, 0.000, 0.5000
+		}
+	}
+})
+core.register_craft({
+	output = name.."_slab",
+	recipe = {
+		{
+			base,base,base
 		}
 	}
 })
@@ -273,6 +290,20 @@ add.nodebox(name.."_stair", {
 			-0.5000, -0.5000, -0.5000, 0.5000, 0.000, 0.5000
 		}, {
 			-0.5000, 0.000, 0.000, 0.5000, 0.5000, 0.5000
+		}
+	}
+})
+core.register_craft({
+	output = name.."_stair",
+	recipe = {
+		{
+			base,"",""
+		},
+		{
+			base,base,""
+		},
+		{
+			base,base,base
 		}
 	}
 })
@@ -313,15 +344,23 @@ doors.register(name, {
 		}
 	}
 })
+add.override(name, "stack_max", 16)
 end
 add.woodtype = function(name, description, bark, treetop, fancy, simple, planks, pillar, schema, stick)
 local stick = stick or "minecraft:stick"
 add.plant(name.."wood_sapling", S("@1 Sapling", description), "sapling_"..description:lower()..".png", 1)
-add.wood(name.."wood", S("@1 Log", description), {treetop, treetop, bark})
-add.wood(name.."pillar", S("Pillar (@1)", description), {pillar})
-add.leaves(name.."leaves", S("@1 Leaves", description), fancy, simple)
-add.wood(name.."planks", S("@1 Planks", description), {planks})
-add.stairs(name.."plank", description, {planks}, "wood", name.."planks")
+add.wood(name.."wood", S("@1 Log", description), {
+	treetop, treetop, bark
+})
+add.wood(name.."pillar", S("Pillar (@1)", description), {
+	pillar
+})
+add.wood(name.."planks", S("@1 Planks", description), {
+	planks
+})
+add.stairs(name.."plank", description, {
+	planks
+}, "wood", name.."planks")
 add.door(name.."door", S("@1 Door", description), door(description:lower() .."_door.png"), description:lower().."_door_inv.png", name.."planks", "choppy")
 add.exchange(name.."wood", name.."planks 4")
 core.register_craft({
@@ -350,7 +389,6 @@ core.register_craft({
 	}
 })
 if core.settings:get_bool("sp_saplings", true) == true then
-add.exchange(name.."leaves", name.."wood_sapling")
 core.register_abm({
 	label = description:lower() .." sapling growing",
 	nodenames = name.."wood_sapling",
@@ -362,16 +400,19 @@ core.register_abm({
 	end
 	end
 })
+add.leaves(name.."leaves", S("@1 Leaves", description), fancy, simple, name.."wood_sapling")
+else
+add.leaves(name.."leaves", S("@1 Leaves", description), fancy, simple)
 end
 end
 ---- misc
 add.playerstep = function(action)
-	core.register_globalstep(function(dtime)
-		for num, player in pairs(core.get_connected_players())
-		do
-			if player:is_valid() then
-				action(dtime, player)
-			end
-		end
+core.register_globalstep(function(dtime)
+	for num, player in pairs(core.get_connected_players())
+	do
+	if player:is_valid() then
+	action(dtime, player)
+	end
+	end
 	end)
 end
