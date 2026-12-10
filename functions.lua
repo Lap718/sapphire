@@ -29,10 +29,6 @@ end
 function alphacutout(source, destination)
 return "("..source.."^[screen:#010101)^("..destination.."^[invert:a)^[makealpha:0,0,0"
 end
--- function for easy building of custom tool textures
-function tool(tile, num, stick)
-return alphacutout(terrain(tile) .."^".. item(stick), item(16 *(num + 3) + 2))
-end
 --function for making slabs connect
 function connect_slab(pos, name, full)
 local below = vector.offset(pos, 0, -1, 0)
@@ -78,6 +74,9 @@ add.override = function(name, key, value)
 core.override_item(name, {
 	[key] = value
 })
+add.tool = function(modif, num, stick)
+return item(stick) .."^("..alphacutout(item(16 * (num + 3) + 2).."^"..modif, "tool_negate_"..num..".png^[invert:a")..")"
+end
 end
 local simple_overrides = {
 	invimage = "inventory_image",
