@@ -74,9 +74,9 @@ add.override = function(name, key, value)
 core.override_item(name, {
 	[key] = value
 })
+end
 add.tool = function(modif, num, stick)
 return item(stick) .."^("..alphacutout(item(16 * (num + 3) + 2).."^"..modif, "tool_negate_"..num..".png^[invert:a")..")"
-end
 end
 local simple_overrides = {
 	invimage = "inventory_image",
@@ -199,6 +199,12 @@ add.stone(name, description, tiles)
 add.light(name)
 add.drawtype (name, "glasslike_framed_optional")
 add.group(name, "oddly_breakable_by_hand")
+add.override(name, "sounds", {
+	footstep = "glass.step",
+	dug = "glass"..math.random(1,3),
+	dig = "glass.step",
+	place = "glass.step"
+})
 end
 add.item = function(name, description, invimage)
 core.register_craftitem(":"..name, {})
@@ -307,9 +313,10 @@ core.register_craft({
 	}
 })
 end
-add.ore = function(material, description, tiles, wherein, y_max)
+add.ore = function(material, description, tiles, wherein, y_max, drop)
+drop = drop or material
 add.stone(material.."_ore", description, tiles)
-add.drop(material.."_ore", material)
+add.drop(material.."_ore", drop)
 core.register_ore({
 	ore_type = "scatter",
 	ore = material.."_ore",

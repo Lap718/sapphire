@@ -456,3 +456,106 @@ core.register_abm({
 	end
 	end
 })
+-- lowriver things
+core.register_abm({
+	label = "the obsidian thing",
+	nodenames = "minecraft:water_source",
+	neighbors = "minecraft:lava_flowing",
+	interval = 1,
+	chance = 1,
+	min_y = -61,
+	max_y = -61,
+	action = function(pos, node)
+		if core.get_node(vector.offset(pos,0,1,0))["name"]:find("lava") then
+			core.set_node(pos, {name = "minecraft:obsidian"})
+		end
+	end
+})
+core.register_abm({
+	label = "stone replacement for lowriver",
+	nodenames = {"group:cracky", "group:crumbly"},
+	without_neighbors = "minecraft:obsidian",
+	interval = 1,
+	chance = 1,
+	min_y = -61,
+	max_y = -52,
+	action = function(pos, node)
+		if node.param2 == 1 or not (node.name:find("stone") or node.name:find("deep") or node.name:find("dirt") or node.name:find("gravel")) then
+			return
+		end
+		local name = ""
+		local np = {spread = vector.new(4,4,4),seed=(core.get_mapgen_setting("seed") % 65535),octaves=1}
+		local stopcheck = 1
+		if pos.y == -61 then
+			name = "minecraft:deepcobble"
+			stopcheck = 0
+		elseif pos.y == -52 then
+			if PcgRandom(pos.x * pos.z / pos.y):rand_normal_dist(0, 2) == 0 then
+				name = "minecraft:stone"
+			else
+				name = "minecraft:deepslate"
+			end
+		elseif pos.y == -54 and core.get_value_noise(np):get_2d({x=pos.x,y=pos.z}) < -0.8 then
+			name = "minecraft:lava_source"
+		elseif pos.y == -54 and core.get_value_noise(np):get_2d({x=pos.x,y=pos.z}) > 0.9 then
+			name = "minecraft:spikyplant"
+		elseif pos.y < -54 then
+			name = "air"
+		elseif pos.y == -54 and core.get_value_noise(np):get_2d({x=pos.x,y=pos.z}) > 0.4 then
+			name = "air"
+		end
+		if name == "" then
+			name = node.name:gsub(":stone",":deepslate")
+			if name == node.name then
+				if node.name:find("ore") and not node.name:find("deepslate") then
+					name = name:gsub(":",":deepslate_")
+				else
+					core.spawn_falling_node(pos)
+				end
+			end
+		end
+		core.set_node(pos, {name = name, param2 = stopcheck})
+		if name == "minecraft:spikyplant" then
+			core.spawn_falling_node(pos)
+		end
+	end
+})
+core.register_abm({
+	label = "lowriver islands",
+	nodenames = {"group:cracky","air"},
+	interval = 1,
+	chance = 1,
+	min_y = -61,
+	max_y = -61,
+	action = function(pos, node)
+		if node.param2 == 1 or not (node.name:find("stone") or node.name:find("deep")) then
+			return
+		end
+		local np = {spread = vector.new(4,4,4),seed=(core.get_mapgen_setting("seed") % 65535),octaves=1}
+		local vnoise = core.get_value_noise(np):get_2d({x=pos.x,y=pos.z})
+		local name = ""
+		if vnoise > 0.3 then
+			if node.name == "air" then
+				name = "minecraft:deepcobble"
+			else
+				name = node.name
+			end
+		else
+			name = "minecraft:water_source"
+		end
+		core.set_node(pos, {name = name, param2 = 1})
+	end
+})
+core.register_abm({
+	label = "lowriver ore cleanup",
+	nodenames = {"minecraft:coal_ore","minecraft:iron_ore","minecraft:gold_ore","minecraft:diamond_ore","minecraft:greenstone_ore"},
+	interval = 1,
+	chance = 1,
+	min_y = -60,
+	max_y = -55,
+	action = function(pos, node)
+		if node.param2 == 0 then
+			core.set_node(pos,{name="air"})
+		end
+	end
+})

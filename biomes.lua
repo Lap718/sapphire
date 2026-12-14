@@ -63,7 +63,7 @@ add.override("minecraft:ice_stem", "place_param2", 1)
 add.item("minecraft:ice_nuggets", "Frigid Bits", "ice_nuggets.png")
 add.exchange("minecraft:ice_stem", "minecraft:ice_nuggets 3")
 --- decorations
-if core.settings:get_bool("sp_flowers", true) then
+if flowers then
 core.register_biome({
 	name = "frigidfields",
 	node_top = "minecraft:snowy_grass",
@@ -207,3 +207,31 @@ core.register_decoration({
 		"frigidforest", "frigidfields"
 	}
 })
+-- low river
+local to_detect = {
+	"stone",
+	"deepslate",
+	"deepcobble",
+	"dirt",
+	"iron_ore",
+	"gold_ore",
+	"gravel"
+}
+add.stone("minecraft:deepcobble", "Low River Bed", {terrain(180)})
+add.stone("minecraft:deepslate", "Low River Stone", {terrain(187)})
+local ores = {
+	{"Gold", "gold_ore"},
+	{"Iron", "iron_ore"},
+	{"Coal", "coal"},
+	{"Diamond", "diamond"},
+	{"Greenstone", "greenstone"}
+}
+for num, names in ipairs(ores)
+do
+	add.ore("minecraft:deepslate_"..names[1]:lower(), names[1], {terrain(187 + num)}, "minecraft:"..names[1]:lower().."_ore", -52, "minecraft:"..names[2])
+	to_detect[#to_detect + 1] = "deepslate_"..names[1]:lower().."_ore"
+end
+for _, namepart in ipairs(to_detect)
+do
+	add.override("minecraft:"..namepart, "place_param2", 1)
+end

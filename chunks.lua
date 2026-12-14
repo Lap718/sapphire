@@ -40,10 +40,10 @@ core.register_on_joinplayer(function(player)
 	chunknametexts[player:get_player_name()] = {"ANO-NAMAN-ITO", 0}
 	end)
 add.playerstep(function(dtime, player)
-	local seed = math.random(0, 65535)
+	local seed = math.random(2^31-1)
 	local oldchunkname = chunknametexts[player:get_player_name()][1]
 	math.randomseed(math.floor(player:get_pos().x / 16) + math.floor(player:get_pos().z / 16))
-	local spwnlvl = math.floor(((core.get_spawn_level(player:get_pos().x, player:get_pos().z) or 3)/28) + 0.5)
+	local spwnlvl = math.floor((core.get_spawn_level(player:get_pos().x, player:get_pos().z) or 3)/28)
 	if spwnlvl == 0 then
 		spwnlvl = math.floor(((core.get_spawn_level(player:get_pos().x, player:get_pos().z) or 3)/10) + 0.5)
 		if spwnlvl == 0 then

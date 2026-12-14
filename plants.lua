@@ -7,14 +7,16 @@ add.plant("minecraft:flame_ingot", "Celestial Flame", terrain(172), 1)
 add.glow("minecraft:flame_ingot", 15)
 add.plant("alphaver:waterlily", "Waterlily", terrain(171), 1)
 add.glow("alphaver:waterlily", 15)
+add.plant("minecraft:spikyplant", "Low Lily", terrain(181), 1)
+add.glow("minecraft:spikyplant", 15)
 add.plant("alphaver:bush", "Tallgrass", terrain(111))
 ---- liquified flame
 add.item("minecraft:flame", "Liquified Flame", "liquified_flame.png")
 add.override("minecraft:flame", "on_use", core.item_eat(8))
 add.exchange("minecraft:flame_ingot", "minecraft:flame")
 
----- sp_plant_grass logic
-if core.settings:get_bool("sp_plant_grass") then
+---- sp_morecrafts logic
+if core.settings:get_bool("sp_morecrafts") then
 core.override_item("alphaver:bush", {
 	on_construct = function(pos)
 	local below = core.get_node(vector.offset(pos, 0, -1, 0))["name"]

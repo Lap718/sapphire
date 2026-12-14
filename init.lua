@@ -23,10 +23,10 @@ local scripts = {
 	"moves",
 	"chunks",
 	"misc",
-	"biomes",
 	"chat",
 	"wood",
-	"greenstone"
+	"greenstone",
+	"biomes"
 }
 for _, name in ipairs(scripts) do
 dofile(path..name..".lua")

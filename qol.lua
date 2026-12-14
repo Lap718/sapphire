@@ -20,8 +20,8 @@ core.register_craft({
 		"minecraft:plank","minecraft:plank","minecraft:plank"
 	}}
 })
--- make the dyed glass recipe, but only if sp_dyed_glass is on
-if core.settings:get_bool("sp_dyed_glass", true) == true then
+-- make the dyed glass recipe (this is optional)
+if core.settings:get_bool("sp_morecrafts", true) or core.settings:get_bool("sp_dyed_glass", true) then
 	for _, name in ipairs(colours)
 	do
 		core.register_craft({
@@ -32,6 +32,7 @@ if core.settings:get_bool("sp_dyed_glass", true) == true then
 			})
 	end
 end
+add.waving("minecraft:lava_flowing","0")
 add.override("minecraft:apple", "stack_max", 64)
 add.override("minecraft:door", "stack_max", 16)
 core.register_craft({
@@ -55,6 +56,7 @@ core.register_craft({
 	},
 	type = "shapeless"
 })
+add.glass("minecraft:glass", "Glass Block", {terrain(49), "glass.png"})
 core.override_item("minecraft:water_source", {
 	inventory_image = terrain(207),
 	wield_image = terrain(207)

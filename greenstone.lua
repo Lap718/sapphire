@@ -20,7 +20,7 @@ add.nici("minecraft:greenstone_on")
 add.glow("minecraft:greenstone_on", 5)
 add.drop("minecraft:greenstone_on", "minecraft:greenstone_ore")
 --- greenstone & lightstone ores
-add.ore("minecraft:greenstone", "Greenstone Ore", {terrain(51)}, "minecraft:stone", 30)
+add.ore("minecraft:greenstone", "Greenstone Ore", {terrain(51)}, "minecraft:stone", -46)
 add.drop("minecraft:greenstone_ore", "minecraft:greenstone")
 add.group("minecraft:greenstone_ore", "greenstone")
 add.clone("minecraft:greenstone_ore", "minecraft:lightstone_ore")

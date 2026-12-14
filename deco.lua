@@ -114,7 +114,7 @@ local recipes = {
 		{"minecraft:glass", "minecraft:obsidian", "minecraft:glass"}
 	}
 }
-if core.settings:get_bool("sp_craft_paths", false) == true then
+if core.settings:get_bool("sp_morecrafts", true) or core.settings:get_bool("sp_craft_paths", false) then
 	recipes["path"] = {
 		{"minecraft:wool"},
 		{"alphaver:bush"},
