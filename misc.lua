@@ -7,8 +7,8 @@ local plates = {
 	Switch = terrain(77),
 	Mirrors = terrain2(30),
 	Syllables = terrain2(29),
-	Dialect = terrain2(27),
-	Association = terrain2(28),
+	Dialect = terrain2(28),
+	Association = terrain2(27),
 	Trinity = terrain2(26)
 }
 for name, tile in pairs(plates)

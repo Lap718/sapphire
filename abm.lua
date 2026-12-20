@@ -31,8 +31,8 @@ core.register_abm({
 	},
 	interval = 30.0,
 	chance = 2111,
-	action = function(pos)
-	if core.get_node(vector.offset(pos, 0, 1, 0))["name"] == "air" then
+	action = function(pos, node)
+	if core.get_node(vector.offset(pos, 0, 1, 0))["name"] == "air" and core.registered_nodes[node.name].drawtype == "normal" and #core.get_objects_inside_radius(pos, 48) == 0 then
 	core.set_node(vector.offset(pos, 0, 1, 0), {
 		name = "alphaver:recruit"
 	})
@@ -48,8 +48,7 @@ core.register_abm({
 	chance = 1,
 	action = function(pos, node)
 		if node.param2 == 0 then
-			core.swap_node(pos, {name = "air", param2 = 1})
-			core.add_item(pos, node.name)
+			core.dig_node(pos)
 		elseif node.param2 ~= 1 then
 			core.swap_node(pos, {name = node.name:gsub("floor", "wall"), param2 = node.param2})
 		else
@@ -65,17 +64,17 @@ core.register_abm({
 	chance = 1,
 	action = function(pos, node)
 		core.add_particle({
-		pos = vector.offset(pos, math.random(-5,5) / 100, math.random(-10,0) / 100, math.random(-5,5) / 100),
-		jitter = {
-			min = vector.new(-2, 0, -2),
-			max = vector.new(2, 2, 2),
-			bias = 0
-		},
-		velocity = vector.new(math.random(1,2) * 0.5 - 1,math.random(1,2) * 0.5 - 1,math.random(1,2) * 0.5 - 1),
-		expirationtime = 1,
-		size = 0.3 * math.random(8, 10),
-		texture = "mobs_fire_particle.png^[colorizehsl:120:100"
-	})
+			pos = vector.offset(pos, math.random(-5,5) / 100, math.random(-10,0) / 100, math.random(-5,5) / 100),
+			jitter = {
+				min = vector.new(-2, 0, -2),
+				max = vector.new(2, 2, 2),
+				bias = 0
+			},
+			velocity = vector.new(math.random(1,2) * 0.5 - 1,math.random(1,2) * 0.5 - 1,math.random(1,2) * 0.5 - 1),
+			expirationtime = 1,
+			size = 0.3 * math.random(8, 10),
+			texture = "mobs_fire_particle.png^[colorizehsl:120:100"
+		})
 	end
 })
 if mesecon then
@@ -422,11 +421,15 @@ core.register_abm({
 				2
 			}
 		}
-		for node, nums in pairs(where)
+		for the_node, nums in pairs(where)
 		do
 			for _, height in ipairs(nums)
 			do
-				core.set_node(vector.offset(pos,0,height,0), {name = node})
+				local nodename = core.get_node(vector.offset(pos,0,height,0)).name
+				if core.get_item_group(nodename, "unbreaking") == 0 and nodename ~= "air" then
+					core.dig_node(vector.offset(pos,0,height,0))
+				end
+				core.set_node(vector.offset(pos,0,height,0), {name = the_node})
 			end
 		end
 	end
@@ -447,7 +450,7 @@ core.register_abm({
 	label = "papyrus growing",
 	nodenames = "minecraft:papyrus",
 	interval = 6.25,
-	chance = 7,
+	chance = 11,
 	action = function(pos)
 	if core.get_node(vector.offset(pos, 0, 1, 0))["name"] == "air" then
 	core.set_node(vector.offset(pos, 0, 1, 0), {
@@ -474,21 +477,26 @@ core.register_abm({
 core.register_abm({
 	label = "stone replacement for lowriver",
 	nodenames = {"group:cracky", "group:crumbly"},
-	without_neighbors = "minecraft:obsidian",
 	interval = 1,
 	chance = 1,
 	min_y = -61,
 	max_y = -52,
 	action = function(pos, node)
-		if node.param2 == 1 or not (node.name:find("stone") or node.name:find("deep") or node.name:find("dirt") or node.name:find("gravel")) then
+		if node.param2 >= 1 or not (node.name:find("stone") or node.name:find("deep") or node.name:find("dirt") or node.name:find("gravel") or node.name:find("cobble")) then
 			return
 		end
 		local name = ""
-		local np = {spread = vector.new(4,4,4),seed=(core.get_mapgen_setting("seed") % 65535),octaves=1}
+		local np = {spread = vector.new(4,4,4),seed=core.get_mapgen_setting("seed") % 65535,octaves=3}
 		local stopcheck = 1
 		if pos.y == -61 then
-			name = "minecraft:deepcobble"
-			stopcheck = 0
+			if core.get_value_noise(np):get_2d({x=pos.x / 16,y=pos.z / 16}) > 0.3  and not node.name:find("ore") then
+				name = "minecraft:lowmycon"
+			elseif not node.name:find("ore") then
+				name = "minecraft:deepcobble"
+			end
+			stopcheck = 2
+		elseif pos.y == -60 then
+			name = "air"
 		elseif pos.y == -52 then
 			if PcgRandom(pos.x * pos.z / pos.y):rand_normal_dist(0, 2) == 0 then
 				name = "minecraft:stone"
@@ -496,17 +504,28 @@ core.register_abm({
 				name = "minecraft:deepslate"
 			end
 		elseif pos.y == -54 and core.get_value_noise(np):get_2d({x=pos.x,y=pos.z}) < -0.8 then
-			name = "minecraft:lava_source"
+			if core.get_value_noise(np):get_2d({x=pos.x / 16,y=pos.z / 16}) > 0.3 then
+				name = "minecraft:lava_source"
+			else
+				name = "alphaver:waterlily"
+			end
 		elseif pos.y == -54 and core.get_value_noise(np):get_2d({x=pos.x,y=pos.z}) > 0.9 then
-			name = "minecraft:spikyplant"
+			if PcgRandom(pos.x * pos.z):rand_normal_dist(0, 1) == 0 or core.get_value_noise(np):get_2d({x=pos.x / 16,y=pos.z / 16}) < 0.3 then
+				name = "minecraft:spikyplant"
+			else
+				name = "minecraft:lowvine"
+			end
+		elseif pos.y == -54 and core.get_value_noise(np):get_2d({x=pos.x,y=pos.z}) > 0.8 then
+			name = "minecraft:lowwood_sapling"
+			stopcheck = 0
 		elseif pos.y < -54 then
 			name = "air"
-		elseif pos.y == -54 and core.get_value_noise(np):get_2d({x=pos.x,y=pos.z}) > 0.4 then
+		elseif pos.y == -54 and core.get_spawn_level(pos.x,pos.z) then
 			name = "air"
 		end
 		if name == "" then
 			name = node.name:gsub(":stone",":deepslate")
-			if name == node.name then
+			if name == node.name or not core.registered_nodes[name] then
 				if node.name:find("ore") and not node.name:find("deepslate") then
 					name = name:gsub(":",":deepslate_")
 				else
@@ -514,29 +533,57 @@ core.register_abm({
 				end
 			end
 		end
+		if core.registered_nodes[name] and (core.registered_nodes[name].drawtype or "normal") == "plantlike" then
+			core.set_node(pos, {name = "air", param2 = 1})
+			pos.y = -60
+		end
 		core.set_node(pos, {name = name, param2 = stopcheck})
-		if name == "minecraft:spikyplant" then
-			core.spawn_falling_node(pos)
+		if name == "air" then
+			core.add_particle({
+				pos = pos,
+				vertical = true,
+				velocity = vector.new(0,-5,0),
+				jitter = {
+					min = vector.new(-10, 0, -10),
+					max = vector.new(10, 0, 10),
+					bias = 0
+				},
+				expirationtime = 5,
+				size = 20,
+				texture = core.registered_nodes[node.name].tiles[1].."^[colorize:black:"..(core.get_node_light(pos) - 15) * -17,
+			})
 		end
 	end
 })
 core.register_abm({
 	label = "lowriver islands",
 	nodenames = {"group:cracky","air"},
-	interval = 1,
+	neighbors = "air",
+	interval = 0.1,
 	chance = 1,
 	min_y = -61,
 	max_y = -61,
 	action = function(pos, node)
-		if node.param2 == 1 or not (node.name:find("stone") or node.name:find("deep")) then
+		if node.param2 <= 1 or not (node.name:find("stone") or node.name:find("deep") or node.name:find("low")) then
 			return
 		end
 		local np = {spread = vector.new(4,4,4),seed=(core.get_mapgen_setting("seed") % 65535),octaves=1}
 		local vnoise = core.get_value_noise(np):get_2d({x=pos.x,y=pos.z})
 		local name = ""
+		if node.name == "minecraft:stone" then
+			if core.get_value_noise(np):get_2d({x=pos.x / 16,y=pos.z / 16}) > 0.3 then
+				name = "minecraft:lowmycon"
+			else
+				name = "minecraft:deepcobble"
+			end
+		end
 		if vnoise > 0.3 then
 			if node.name == "air" then
-				name = "minecraft:deepcobble"
+				if core.get_value_noise(np):get_2d({x=pos.x / 16,y=pos.z / 16}) > 0.3 then
+					name = "minecraft:lowmycon"
+				else
+					name = "minecraft:deepcobble"
+				end
 			else
 				name = node.name
 			end
@@ -556,6 +603,42 @@ core.register_abm({
 	action = function(pos, node)
 		if node.param2 == 0 then
 			core.set_node(pos,{name="air"})
+		end
+	end
+})
+core.register_abm({
+	label = "falling gravel",
+	nodenames = {"group:falling_node","group:attached_node"},
+	interval = 1,
+	chance = 1,
+	min_y = -54,
+	max_y = -50,
+	action = function(pos, node)
+		if core.get_node(vector.offset(pos,0,-1,0))["name"] == "air" then
+			core.spawn_falling_node(pos)
+		end
+	end
+})
+core.register_abm({
+	label = "Mycon gen",
+	nodenames = "minecraft:lowwood_sapling",
+	interval = 1,
+	chance = 1,
+	min_y = -60,
+	max_y = -60,
+	action = function(pos, node)
+		if node.param2 == 0 then
+			if core.get_value_noise({spread = vector.new(4,4,4),seed=core.get_mapgen_setting("seed") % 65535,octaves=3}):get_2d({x=pos.x / 16,y=pos.z / 16}) > 0.3 then
+			if PcgRandom(pos.x * pos.z):rand_normal_dist(0, 1) == 0 and core.settings:get_bool("sp_flowers", true) then
+					core.set_node(pos, {name = "minecraft:fern", param2 = 1})
+				core.set_node(vector.offset(pos,0,6,0), {name = core.get_node(vector.offset(pos,0,6,0)).name, param2 = 1})
+				else
+					core.place_schematic(vector.offset(pos, -2, 0, -2), core.get_modpath("sapphire").."/schematics/mycon.mts")
+				end
+			else
+				core.set_node(pos, {name = "air", param2 = 1})
+				core.set_node(vector.offset(pos,0,6,0), {name = core.get_node(vector.offset(pos,0,6,0)).name, param2 = 1})
+			end
 		end
 	end
 })

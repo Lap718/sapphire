@@ -80,6 +80,7 @@ return item(stick) .."^("..alphacutout(item(16 * (num + 3) + 2).."^"..modif, "to
 end
 local simple_overrides = {
 	invimage = "inventory_image",
+	damage = "damage_per_second",
 	glow = "light_source",
 	waving = "waving",
 	rotate = "paramtype2",
@@ -142,6 +143,7 @@ for num, gname in ipairs(digroups)
 do
 add.group(name, gname, 0)
 end
+add.group(name, "unbreaking", 1)
 end
 add.mesh = function(name, mesh)
 add.drawtype(name, "mesh")
@@ -222,7 +224,9 @@ add.invimage(name, tile)
 add.waving(name, waving)
 add.drawtype(name, "plantlike")
 end
-add.leaves = function(name, description, fancy, simple, sapling)
+add.leaves = function(name, description, fancy, simple, sapling, particle, waving)
+waving = waving or 2
+particle = particle or "leaf"
 add.grass(name, description, {
 	"("..fancy..")^("..simple.."^[opacity:1)"
 })
@@ -230,7 +234,7 @@ add.dropchance(name, {"minecraft:pear"}, 3)
 add.dropchance(name, {sapling}, 2)
 add.group(name, "fleshy")
 add.light(name)
-add.waving(name, 2)
+add.waving(name, waving)
 add.drawtype(name, "allfaces_optional")
 core.register_abm({
 	label = "particles for "..description:lower(),
@@ -252,7 +256,7 @@ core.register_abm({
 			max = vector.new(1, 0, 1),
 			bias = 0
 		},
-		texture = "("..simple.."^[resize:1x1)^[contrast:0:-64^[overlay:leaf_"..pnum..".png^[makealpha:0,0,0"
+		texture = "("..simple.."^[resize:1x1)^[contrast:0:-64^[overlay:"..particle.."_"..pnum..".png^[makealpha:0,0,0"
 	})
 	end
 })
@@ -313,7 +317,10 @@ core.register_craft({
 	}
 })
 end
-add.ore = function(material, description, tiles, wherein, y_max, drop)
+add.ore = function(material, description, tiles, wherein, y_max, drop, scarcity, size, num)
+scarcity = scarcity or 8 ^ 32
+size = size or 8
+num = num or 16
 drop = drop or material
 add.stone(material.."_ore", description, tiles)
 add.drop(material.."_ore", drop)
@@ -321,9 +328,9 @@ core.register_ore({
 	ore_type = "scatter",
 	ore = material.."_ore",
 	wherein = wherein,
-	clust_scarcity = 8 ^ 3,
-	clust_size = 8,
-	clust_num_ores = 16,
+	clust_scarcity = scarcity,
+	clust_size = size,
+	clust_num_ores = num,
 	y_min = -3100,
 	y_max = y_max,
 })
@@ -352,9 +359,11 @@ doors.register(name, {
 })
 add.override(name, "stack_max", 16)
 end
-add.woodtype = function(name, description, bark, treetop, fancy, simple, planks, pillar, schema, stick)
+add.woodtype = function(name, description, bark, treetop, fancy, simple, planks, pillar, schema, stick, waving, particle)
+waving = waving or 2
+particle = particle or "leaf"
 local stick = stick or "minecraft:stick"
-add.plant(name.."wood_sapling", S("@1 Sapling", description), "sapling_"..description:lower()..".png", 1)
+add.plant(name.."wood_sapling", S("@1 Sapling", description), "sapling_"..description:lower()..".png", waving)
 add.wood(name.."wood", S("@1 Log", description), {
 	treetop, treetop, bark
 })
@@ -406,9 +415,9 @@ core.register_abm({
 	end
 	end
 })
-add.leaves(name.."leaves", S("@1 Leaves", description), fancy, simple, name.."wood_sapling")
+add.leaves(name.."leaves", S("@1 Leaves", description), fancy, simple, name.."wood_sapling", particle, waving)
 else
-add.leaves(name.."leaves", S("@1 Leaves", description), fancy, simple)
+add.leaves(name.."leaves", S("@1 Leaves", description), fancy, simple, waving)
 end
 end
 ---- misc

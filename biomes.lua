@@ -85,10 +85,10 @@ core.register_biome({
 	depth_filler = 3,
 	node_riverbed = "minecraft:snow",
 	depth_riverbed = 3,
-	y_max = 5,
-	y_min = 0,
+	y_max = 2,
+	y_min = 1,
 	heat_point = 21,
-	humidity_point = 52
+	humidity_point = 70
 })
 core.register_biome({
 	name = "grassyforest",
@@ -215,10 +215,14 @@ local to_detect = {
 	"dirt",
 	"iron_ore",
 	"gold_ore",
-	"gravel"
+	"gravel",
+	"lowwood_sapling",
+	"cobble",
+	"mossycobble"
 }
 add.stone("minecraft:deepcobble", "Low River Bed", {terrain(180)})
 add.stone("minecraft:deepslate", "Low River Stone", {terrain(187)})
+add.stone("minecraft:lowmycon", "Low Mycon", {terrain2(39),terrain(187),terrain2(40)})
 local ores = {
 	{"Gold", "gold_ore"},
 	{"Iron", "iron_ore"},
@@ -228,10 +232,11 @@ local ores = {
 }
 for num, names in ipairs(ores)
 do
-	add.ore("minecraft:deepslate_"..names[1]:lower(), names[1], {terrain(187 + num)}, "minecraft:"..names[1]:lower().."_ore", -52, "minecraft:"..names[2])
+	add.ore("minecraft:deepslate_"..names[1]:lower(), names[1], {terrain(187 + num)}, "minecraft:"..names[1]:lower().."_ore", -52, "minecraft:"..names[2], 1, 1, 1)
 	to_detect[#to_detect + 1] = "deepslate_"..names[1]:lower().."_ore"
 end
 for _, namepart in ipairs(to_detect)
 do
 	add.override("minecraft:"..namepart, "place_param2", 1)
 end
+-- savanna

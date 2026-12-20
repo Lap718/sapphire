@@ -15,12 +15,15 @@ Book=Libro
 Blue=Asul
 Green=Berde
 Black=Itim
-Pink=Pink
+Liquified Flame=Masarap na Sunog
+Celestial Flame=Asul na Sunog
 @1 Wool=Kulay-@1 na Wool
 Salt Block=Bloke ng Asin
 Granular Salt=Asin
  Dye= na Pangulay
 ## building blocks
+Low River Stone=Matandang Lupa
+Low River Bed=Mababang Lupa
 Grass Path=Daanan ng Damo
 Shelf=Lalagyan ng Libro (Walang Laman)
 Recruiter=Shadow Player
@@ -40,15 +43,19 @@ Smooth Stone Block=Bloke ng mga Magandang Bato
 @1 Plate=Plato ng @1
 Wooden Workbench=Kahoy na Mesa
 ## plants
+Low Lily=Matalim na Halaman
+Low Vine=Matandang Baging
 Sugarcane=Papirus
-Celestial Flame=Sunog ng Langit
 Waterlily=Halaman ng Tubig
 Tallgrass=Damo
-Liquified Flame=Masarap na Sunog
 Flame Infused Waterlily=Halaman na May Sunog
 Obsidian Infused Waterlily=Halaman na May Salamin
-Firefly Bush=Halaman na may Ilaw
+Glowing Bush=Halaman na may Ilaw
 Gold Infused Waterlily=Halaman na May Ginto
+### Mycon
+Low Mycon=Ugat ng Mycon
+Mycon Stem=Tangkay ng Mycon
+Mycon Cap=Takip ng Mycon
 ### trees
 @1 Sapling=Maliit na Puno ng @1
 @1 Log=@1
