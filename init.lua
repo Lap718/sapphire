@@ -46,3 +46,5 @@ S = nil
 --- add the freezer
 --- add the low river ores
 --- add more building blocks
+--- add a chatcommand to change the versionstring per-session
+--- add workvench

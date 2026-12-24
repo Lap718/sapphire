@@ -29,11 +29,26 @@ do
 	add.override("minecraft:low"..node, "description", S(desc))
 end
 -- High Wood
-add.woodtype("minecraft:high", "Highwood", terrain(208), terrain(209), terrain(211), terrain(212), terrain(225), terrain(253), path.."/schematics/firetree.mts")
+add.woodtype("minecraft:high", "Highwood", terrain(208), terrain(209), terrain(211), terrain(212), terrain(225), terrain(253), {
+	axiom = "FFFFFFFFFFA",
+	rules_a = "////////[&&B]///////F[&&B]/////T[&&B]///////[&&B]",
+	rules_b = "///TFTTTT[&&C]//////T[&&C]/////[T&&C]",
+	rules_c = "///TTTTTTTTTTF[&&D]/////TTT[&&D]/////T/[TT&&D]",
+	rules_d = "TTTTTFF[A]",
+	trunk = "minecraft:highwood",
+	leaves = "minecraft:highleaves",
+	angle = 12,
+	iterations = 5,
+	random_level = 1,
+	trunk_type = "crossed",
+	thin_branches = true,
+})
 core.register_decoration({
 	deco_type = "lsystem",
 	place_on = "minecraft:grass",
 	sidelen = 20,
+	y_min = -14,
+	y_max = 15,
 	biomes = "savanna",
 	fill_ratio = 0.0003,
 	treedef = {
@@ -48,6 +63,30 @@ core.register_decoration({
 		iterations = 8,
 		random_level = 2,
 		trunk_type = "double",
+		thin_branches = true,
+	}
+})
+add.woodtype("minecraft:high", "Highwood", terrain(208), terrain(209), terrain(211), terrain(212), terrain(225), terrain(253), path.."/schematics/firetree.mts")
+core.register_decoration({
+	deco_type = "lsystem",
+	place_on = "minecraft:grass",
+	sidelen = 20,
+	y_min = 15,
+	y_max = 58,
+	biomes = "savanna",
+	fill_ratio = 0.0003,
+	treedef = {
+		axiom = "FFFFFFFFFFA",
+		rules_a = "////////[&&B]///////F[&&B]/////T[&&B]///////[&&B]",
+		rules_b = "///TFTTTT[&&C]//////T[&&C]/////[T&&C]",
+		rules_c = "///TTTTTTTTTTF[&&D]/////TTT[&&D]/////T/[TT&&D]",
+		rules_d = "TTTTTFF[A]",
+		trunk = "minecraft:highwood",
+		leaves = "minecraft:highleaves",
+		angle = 12,
+		iterations = 5,
+		random_level = 1,
+		trunk_type = "crossed",
 		thin_branches = true,
 	}
 })
