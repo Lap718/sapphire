@@ -8,9 +8,9 @@ core.register_biome({
 	node_riverbed = "minecraft:gravel",
 	depth_riverbed = 1,
 	y_min = 8,
-	y_max = 8,
-	heat_point = 62.0,
-	humidity_point = 22
+	y_max = 16,
+	heat_point = 90,
+	humidity_point = 10
 })
 --- decorations
 core.register_decoration({
@@ -34,6 +34,7 @@ add.snow("minecraft:snowy_grass", "Snowy Grass (with Snow Layer)", {
 add.drop("minecraft:snow", "minecraft:dirt")
 add.snow("minecraft:snow_layer", "Snow Layer", {
 	terrain(66)})
+add.override("minecraft:snow_layer","use_texture_alpha","opaque")
 add.nodebox("minecraft:snow_layer", {
 	type = "fixed",
 	fixed = {
@@ -52,7 +53,14 @@ add.glass("minecraft:ice", "Ice", {
 	terrain(0).."^[opacity:1^"..terrain(67)})
 add.glass("minecraft:ice_layer", "Ice Layer", {
 	terrain(67)})
-add.nodebox("minecraft:ice_layer", core.registered_nodes["minecraft:snow_layer"].node_box)
+add.nodebox("minecraft:ice_layer", {
+	type = "fixed",
+	fixed = {
+		{
+			-0.5000, -1.5000, -0.5000, 0.5000, -0.5000, 0.5000
+		}
+	}
+})
 add.drawtype("minecraft:ice_layer", "signlike")
 add.override("minecraft:ice_layer", "buildable_to", true)
 add.drop("minecraft:ice_layer", "minecraft:ice")
@@ -87,8 +95,8 @@ core.register_biome({
 	depth_riverbed = 3,
 	y_max = 2,
 	y_min = 1,
-	heat_point = 21,
-	humidity_point = 70
+	heat_point = 48,
+	humidity_point = 28
 })
 core.register_biome({
 	name = "grassyforest",
@@ -98,10 +106,10 @@ core.register_biome({
 	depth_filler = 3,
 	node_riverbed = "minecraft:gravel",
 	depth_riverbed = 3,
-	y_max = 6,
+	y_max = 20,
 	y_min = 4,
-	heat_point = 22,
-	humidity_point = 52
+	heat_point = 52,
+	humidity_point = 14
 })
 core.register_decoration({
 	deco_type = "schematic",
@@ -161,9 +169,9 @@ else
 	node_riverbed = "minecraft:snow",
 	depth_riverbed = 3,
 	y_max = 2000,
-	y_min = 0,
-	heat_point = 13,
-	humidity_point = 95
+	y_min = 40,
+	heat_point = 21,
+	humidity_point = 52
 })
 end
 core.register_decoration({
@@ -215,28 +223,105 @@ local to_detect = {
 	"dirt",
 	"iron_ore",
 	"gold_ore",
+	"mushroom2", -- just here for quickness, actually used in savanna
 	"gravel",
 	"lowwood_sapling",
 	"cobble",
 	"mossycobble"
 }
-add.stone("minecraft:deepcobble", "Low River Bed", {terrain(180)})
-add.stone("minecraft:deepslate", "Low River Stone", {terrain(187)})
-add.stone("minecraft:lowmycon", "Low Mycon", {terrain2(39),terrain(187),terrain2(40)})
+add.stone("minecraft:deepcobble", "Low River Bed", {
+	terrain(180)})
+add.stone("minecraft:deepslate", "Low River Stone", {
+	terrain(187)})
+add.stone("minecraft:lowmycon", "Low Mycon", {
+	terrain2(39),terrain(187),terrain2(40)})
 local ores = {
-	{"Gold", "gold_ore"},
-	{"Iron", "iron_ore"},
-	{"Coal", "coal"},
-	{"Diamond", "diamond"},
-	{"Greenstone", "greenstone"}
+	{
+		"Gold", "gold_ore"
+	},
+	{
+		"Iron", "iron_ore"
+	},
+	{
+		"Coal", "coal"
+	},
+	{
+		"Diamond", "diamond"
+	},
+	{
+		"Greenstone", "greenstone"
+	}
 }
 for num, names in ipairs(ores)
 do
-	add.ore("minecraft:deepslate_"..names[1]:lower(), names[1], {terrain(187 + num)}, "minecraft:"..names[1]:lower().."_ore", -52, "minecraft:"..names[2], 1, 1, 1)
-	to_detect[#to_detect + 1] = "deepslate_"..names[1]:lower().."_ore"
+add.ore("minecraft:deepslate_"..names[1]:lower(), names[1], {
+	terrain(187 + num)}, "minecraft:"..names[1]:lower().."_ore", -52, "minecraft:"..names[2], 1, 1, 1)
+to_detect[#to_detect + 1] = "deepslate_"..names[1]:lower().."_ore"
 end
 for _, namepart in ipairs(to_detect)
 do
-	add.override("minecraft:"..namepart, "place_param2", 1)
+add.override("minecraft:"..namepart, "place_param2", 1)
 end
 -- savanna
+--- nodes/blocks
+add.gravel("minecraft:savanna_bush", "Savanna Tallgrass", terrain2(80))
+add.override("minecraft:savanna_bush", "selection_box", {
+	type = "fixed",
+	fixed = {
+		{-0.5000, -0.5000, -0.5000, 0.5000, 0.4938, 0.5000},
+		{-0.2500, 0.4938, -0.2500, 0.2500, 1.006, 0.2500}
+	}
+})
+add.drawtype("minecraft:savanna_bush", "plantlike_rooted")
+add.special("minecraft:savanna_bush", {terrain2(80)})
+add.override("minecraft:savanna_bush", "tiles", {terrain(215).."^[transformR180", terrain(2), terrain(214)})
+add.drop("minecraft:savanna_bush", "alphaver:bush")
+add.override("minecraft:savanna_bush", "after_destruct", function(pos)
+	core.set_node(pos, {name = "minecraft:grass", param2 = 2})
+	core.set_node(vector.offset(pos,0,1,0), {name = "minecraft:svng"})
+end)
+add.gravel("minecraft:savanna_grass", "Far Savanna Grass", {terrain(215).."^[transformR180", terrain(2), terrain(214)})
+add.drop("minecraft:savanna_grass", "minecraft:dirt")
+add.gravel("minecraft:svng_top", "Savanna Grass Face", {
+	terrain(215).."^[transformR180"})
+add.override("minecraft:svng_top", "sunlight_propagates", false)
+add.drop("minecraft:svng_top", "")
+add.group("minecraft:svng_top", "attached_node", 1)
+add.override("minecraft:svng_top", "buildable_to", true)
+add.nodebox("minecraft:svng_top", {
+	type = "fixed",
+	fixed = {
+		{
+			-0.5000, -0.5000, -0.5000, 0.5000, -0.4990, 0.5000
+		}
+	}
+})
+add.override("minecraft:svng_top", "pointable", false)
+add.clone("minecraft:svng_top", "minecraft:svng_side")
+add.light("minecraft:svng_side")
+add.rotate("minecraft:svng_side", "wallmounted")
+add.override("minecraft:svng_side", "tiles", {terrain(214)})
+add.gravel("minecraft:svng", "Savanna Grass", {
+	"terrain.png"
+})
+add.override("minecraft:svng", "pointable", false)
+add.override("minecraft:svng", "sunlight_propagates", false)
+add.group("minecraft:svng", "attached_node", 1)
+add.drop("minecraft:svng", "")
+add.override("minecraft:svng", "buildable_to", true)
+add.mesh("minecraft:svng", "svng.obj")
+add.fallthrough("minecraft:svng")
+--- just make the biome already
+core.register_biome({
+	name = "savanna",
+	node_top = "minecraft:grass", -- we will change this later via abm 
+	depth_top = 1,
+	node_filler = "minecraft:dirt",
+	depth_filler = 3,
+	node_riverbed = "minecraft:gravel",
+	depth_riverbed = 3,
+	y_max = 25,
+	y_min = 0,
+	heat_point = 51,
+	humidity_point = 13
+})

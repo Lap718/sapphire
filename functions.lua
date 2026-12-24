@@ -87,6 +87,7 @@ local simple_overrides = {
 	drop = "drop",
 	timer = "on_timer",
 	drawtype = "drawtype",
+	special = "special_tiles"
 }
 
 for short, long in pairs(simple_overrides)
@@ -359,7 +360,7 @@ doors.register(name, {
 })
 add.override(name, "stack_max", 16)
 end
-add.woodtype = function(name, description, bark, treetop, fancy, simple, planks, pillar, schema, stick, waving, particle)
+add.woodtype = function(name, description, bark, treetop, fancy, simple, planks, pillar, tree, stick, waving, particle)
 waving = waving or 2
 particle = particle or "leaf"
 local stick = stick or "minecraft:stick"
@@ -410,9 +411,13 @@ core.register_abm({
 	interval = 12.5,
 	chance = 32,
 	action = function(pos)
-	if can_grow(pos) then
-	core.place_schematic(vector.offset(pos, -2, 0, -2), schema)
-	end
+		if can_grow(pos) then
+			if type(tree) == "string" then
+				core.place_schematic(vector.offset(pos, -2, 0, -2), tree)
+			else
+				core.spawn_tree(pos, tree)
+			end
+		end
 	end
 })
 add.leaves(name.."leaves", S("@1 Leaves", description), fancy, simple, name.."wood_sapling", particle, waving)

@@ -104,7 +104,7 @@ core.override_item("minecraft:bookshelf", {
 	tiles = {
 		terrain(4), terrain(4), terrain(108)
 	}})
-add.leaves("minecraft:leaves", "Oak Leaves", terrain(52), terrain(53), "minecraft:sapling")
+add.leaves("minecraft:leaves", "Oak Leaves", terrain(52), terrain(53), "minecraft:sapling", "leaf")
 add.dropchance("minecraft:leaves", {"minecraft:apple"}, 3)
 add.override("minecraft:ladder", "climbable", true)
 add.override("minecraft:ladder", "sounds", block_sound("ladder"))

@@ -15,6 +15,13 @@ add.plant("minecraft:lowvine", "Low Vine", terrain(186), 1)
 add.glow("minecraft:lowvine", 6)
 add.plant("minecraft:fern", "Fern", terrain2(42), 1)
 add.plant("alphaver:bush", "Tallgrass", terrain(111))
+add.nodebox("alphaver:bush", {
+	type = "fixed",
+	fixed = {
+		{-0.2500, -0.5000, -0.2500, 0.2500, 0.006250, 0.2500}
+	}
+})
+add.drawtype("alphaver:bush", "plantlike")
 ---- liquified flame
 add.item("minecraft:flame", "Liquified Flame", "liquified_flame.png")
 add.override("minecraft:flame", "on_use", core.item_eat(8))
@@ -79,11 +86,11 @@ core.register_decoration({
 	place_on = "minecraft:grass",
 	decoration = "alphaver:bush",
 	sidelen = 16,
-	fill_ratio = .08,
+	fill_ratio = .1,
 	y_min = -14,
 	y_max = 56,
 	biomes = {
-		"grasslands", "beach", "forest"
+		"grasslands", "beach", "forest", "savanna"
 	}
 })
 core.register_decoration({

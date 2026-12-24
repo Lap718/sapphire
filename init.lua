@@ -5,7 +5,7 @@ colours = {
 tools = {
 	"Sword", "Shovel", "Pick", "Axe", "Hoe"
 }
-flowers = core.settings:get("sp_flowers")
+flowers = core.settings:get("sp_flowers") or true
 toolGroups = {
 	"fleshy", "crumbly", "cracky", "choppy", "oddly_breakable_by_hand"
 }

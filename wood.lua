@@ -28,3 +28,26 @@ for node, desc in pairs(descs)
 do
 	add.override("minecraft:low"..node, "description", S(desc))
 end
+-- High Wood
+add.woodtype("minecraft:high", "Highwood", terrain(208), terrain(209), terrain(211), terrain(212), terrain(225), terrain(253), path.."/schematics/firetree.mts")
+core.register_decoration({
+	deco_type = "lsystem",
+	place_on = "minecraft:grass",
+	sidelen = 20,
+	biomes = "savanna",
+	fill_ratio = 0.0003,
+	treedef = {
+		axiom = "FFFFFA",
+		rules_a = "///FFF[&&B]///////F[&&B]/////F[&&B]///////F[&&B]",
+		rules_b = "///TT[&&C]//////T[&&C]/////[FT&&C]",
+		rules_c = "///TTTTTTTTTTF[&&D]/////TTF[&&D]/////T/F[TT&&D]",
+		rules_d = "FFF[A]",
+		trunk = "minecraft:highwood",
+		leaves = "minecraft:highleaves",
+		angle = 12,
+		iterations = 8,
+		random_level = 2,
+		trunk_type = "double",
+		thin_branches = true,
+	}
+})
