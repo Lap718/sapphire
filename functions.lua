@@ -243,22 +243,24 @@ core.register_abm({
 	interval = 10,
 	chance = 4,
 	action = function(pos)
-	pnum = math.random(1, 3)
-	core.add_particle({
-		pos = vector.offset(pos, math.random(-5,5) / 10, math.random(-10,0) / 10, math.random(-5,5) / 10),
-		velocity = {
-			x = 0, y = -5 * math.random(2, 15) / 100, z = 0
-		},
-		collisiondetection = true,
-		expirationtime = 10,
-		size = 0.3 * math.random(8, 10),
-		jitter = {
-			min = vector.new(-1, 0, -1),
-			max = vector.new(1, 0, 1),
-			bias = 0
-		},
-		texture = "("..simple.."^[resize:1x1)^[contrast:0:-64^[overlay:"..particle.."_"..pnum..".png^[makealpha:0,0,0"
-	})
+		pnum = math.random(1, 3)
+		if #core.get_objects_inside_radius(pos, 20) > 0 then
+			core.add_particle({
+				pos = vector.offset(pos, math.random(-5,5) / 10, math.random(-10,0) / 10, math.random(-5,5) / 10),
+				velocity = {
+					x = 0, y = -5 * math.random(2, 15) / 100, z = 0
+				},
+				collisiondetection = true,
+				expirationtime = 10,
+				size = 0.3 * math.random(8, 10),
+				jitter = {
+					min = vector.new(-1, 0, -1),
+					max = vector.new(1, 0, 1),
+					bias = 0
+				},
+				texture = "("..simple.."^[resize:1x1)^[contrast:0:-64^[overlay:"..particle.."_"..pnum..".png^[makealpha:0,0,0"
+			})
+		end
 	end
 })
 end

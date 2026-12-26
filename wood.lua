@@ -29,20 +29,52 @@ do
 	add.override("minecraft:low"..node, "description", S(desc))
 end
 -- High Wood
+add.wood("minecraft:highwood_roots", "Highwood Roots", {terrain(213)})
 add.woodtype("minecraft:high", "Highwood", terrain(208), terrain(209), terrain(211), terrain(212), terrain(225), terrain(253), {
-	axiom = "FFFFFFFFFFA",
-	rules_a = "////////[&&B]///////F[&&B]/////T[&&B]///////[&&B]",
-	rules_b = "///TFTTTT[&&C]//////T[&&C]/////[T&&C]",
-	rules_c = "///TTTTTTTTTTF[&&D]/////TTT[&&D]/////T/[TT&&D]",
-	rules_d = "TTTTTFF[A]",
+	axiom = "[C]FFFFFFFFFFFFFA",
+	rules_a = "////////F[&&aD]///////F[&&aD]/////T[&&aD]///////[&&aD]",
+	rules_b = "[FFFRRRR]^^^^^",
+	rules_c = "+++++++bbbbbbbbbbbbb",
+	rules_d = "TTTTTTTTTTFF[a]",
 	trunk = "minecraft:highwood",
 	leaves = "minecraft:highleaves",
 	angle = 12,
-	iterations = 5,
-	random_level = 1,
+	iterations = 3,
+	random_level = 0,
 	trunk_type = "crossed",
 	thin_branches = true,
+	fruit = "minecraft:highwood_roots",
+	fruit_chance = 0,
+	seed = 660242999,
 })
+
+core.register_decoration({
+	deco_type = "lsystem",
+	place_on = "minecraft:grass",
+	sidelen = 20,
+	y_min = 15,
+	y_max = 38,
+	biomes = "savanna",
+	fill_ratio = 0.002,
+	treedef = {
+	axiom = "[C]FFFFFFFFFFFFFA",
+	rules_a = "////////F[&&aD]///////F[&&aD]/////T[&&aD]///////[&&aD]",
+	rules_b = "[FFFRRRR]^^^^^",
+	rules_c = "+++++++bbbbbbbbbbbbb",
+	rules_d = "TTTTTTTTTTFF[a]",
+	trunk = "minecraft:highwood",
+	leaves = "minecraft:highleaves",
+	angle = 12,
+	iterations = 3,
+	random_level = 0,
+	trunk_type = "crossed",
+	thin_branches = true,
+	fruit = "minecraft:highwood_roots",
+	fruit_chance = 0,
+	seed = 660242999,
+}
+})
+
 core.register_decoration({
 	deco_type = "lsystem",
 	place_on = "minecraft:grass",
@@ -50,43 +82,21 @@ core.register_decoration({
 	y_min = -14,
 	y_max = 15,
 	biomes = "savanna",
-	fill_ratio = 0.0003,
+	fill_ratio = 0.002,
 	treedef = {
-		axiom = "FFFFFA",
-		rules_a = "///FFF[&&B]///////F[&&B]/////F[&&B]///////F[&&B]",
-		rules_b = "///TT[&&C]//////T[&&C]/////[FT&&C]",
-		rules_c = "///TTTTTTTTTTF[&&D]/////TTF[&&D]/////T/F[TT&&D]",
-		rules_d = "FFF[A]",
+		axiom = "[C]FFFFFFFFFFFFFFFFFFFFFFA",
+		rules_a = "////////[&&aD]///////F[&&aD]/////T[&&aD]///////[&&aD]",
+		rules_b = "^^^^^[FFFRRRR]",
+		rules_c = "+++++++bbbbbbbbbbbbb",
+		rules_d = "TTTTTTTTTTFF[a]",
 		trunk = "minecraft:highwood",
 		leaves = "minecraft:highleaves",
 		angle = 12,
-		iterations = 8,
+		iterations = 6,
 		random_level = 2,
-		trunk_type = "double",
-		thin_branches = true,
-	}
-})
-add.woodtype("minecraft:high", "Highwood", terrain(208), terrain(209), terrain(211), terrain(212), terrain(225), terrain(253), path.."/schematics/firetree.mts")
-core.register_decoration({
-	deco_type = "lsystem",
-	place_on = "minecraft:grass",
-	sidelen = 20,
-	y_min = 15,
-	y_max = 58,
-	biomes = "savanna",
-	fill_ratio = 0.0003,
-	treedef = {
-		axiom = "FFFFFFFFFFA",
-		rules_a = "////////[&&B]///////F[&&B]/////T[&&B]///////[&&B]",
-		rules_b = "///TFTTTT[&&C]//////T[&&C]/////[T&&C]",
-		rules_c = "///TTTTTTTTTTF[&&D]/////TTT[&&D]/////T/[TT&&D]",
-		rules_d = "TTTTTFF[A]",
-		trunk = "minecraft:highwood",
-		leaves = "minecraft:highleaves",
-		angle = 12,
-		iterations = 5,
-		random_level = 1,
 		trunk_type = "crossed",
 		thin_branches = true,
+		fruit = "minecraft:highwood_roots",
+		fruit_chance = 0
 	}
 })
