@@ -35,6 +35,7 @@ end
 add.waving("minecraft:lava_flowing","0")
 add.override("minecraft:apple", "stack_max", 64)
 add.override("minecraft:door", "stack_max", 16)
+-- flaming sword as flameberge
 core.register_craft({
 	output = "ethereal_bosses:flaming_sword",
 	recipe = {
@@ -49,6 +50,28 @@ core.register_craft({
 		"minecraft:lava_bucket", "minecraft:bucket"
 	}}
 })
+local function flameberge_ability(_, player)
+	if player and player:is_valid() then
+		core.spawn_tree(player:get_pos(), {
+			axiom = "---GGGGGG+++&&&AAAAAAAAAAA",
+			rules_a = "[^^^FF]FGG+",
+			trunk = "fire:basic_flame",
+			leaves = "air",
+			angle = 30,
+			iterations = 2,
+			random_level = 0,
+			trunk_type = "double",
+			thin_branches = true,
+		})
+	end
+	core.sound_play("useflame", {
+		object = player,
+		max_hear_distance = 10,
+		description = core.get_translator("Sapphire")("Special Attack")
+	}, true)
+end
+add.override("ethereal_bosses:flaming_sword", "on_place", flameberge_ability)
+add.override("ethereal_bosses:flaming_sword", "on_secondary_use", flameberge_ability)
 core.register_craft({
 	output = "mobs:leather 2",
 	recipe = {

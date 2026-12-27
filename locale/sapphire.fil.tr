@@ -20,7 +20,7 @@ Celestial Flame=Asul na Sunog
 @1 Wool=Kulay-@1 na Wool
 Salt Block=Bloke ng Asin
 Granular Salt=Asin
- Dye= na Pangulay
+Dye= na Pangulay
 ## building blocks
 Low River Stone=Matandang Lupa
 Low River Bed=Mababang Lupa
@@ -80,6 +80,7 @@ Frozen Lily (Disconnect)=Nalamigan na Halaman (Di naka-connect)
 Frozen Lily (Connect)=Nalamigan na Halaman (Naka-connect)
 Frigid Branches=Malamig na Tangkay (Hugis-V)
 ## subtitles
+Special Attack=Espesyal na Atake
 Dash Ready=Pwede nang Tumakbo
 Player Dashes=Takbo
 Player Long Jumps=Mahabang Talon

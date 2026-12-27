@@ -16,7 +16,7 @@ core.register_decoration({
 	}
 })
 -- Mycon
-add.item("minecraft:lowcon_stick", "Mycon Strand", item(53))
+add.item("minecraft:lowcon_stick", "Mycon Strand", item(53).."^[colorizehsl:-160:25")
 add.woodtype("minecraft:low", "Mycon", terrain2(44), terrain2(43), terrain2(46), terrain2(45), terrain2(48), terrain2(60), path.."/schematics/mycon.mts", "minecraft:lowcon_stick", 0, "shine")
 add.glow("minecraft:lowleaves", 10)
 local descs = {
@@ -27,6 +27,38 @@ local descs = {
 for node, desc in pairs(descs)
 do
 	add.override("minecraft:low"..node, "description", S(desc))
+end
+--- Mushroom tool recipes because they exist
+local stickline = {"", "minecraft:lowcon_stick", ""}
+local mushroom_tool_recipes = {
+	{
+		{"minecraft:lowplanks"}, {"minecraft:lowplanks"}, {"minecraft:lowcon_stick"}
+	},
+	{
+		{"minecraft:lowplanks"}, {"minecraft:lowcon_stick"}, {"minecraft:lowcon_stick"}
+	},
+	{
+		{"minecraft:lowplanks","minecraft:lowplanks","minecraft:lowplanks"},
+		stickline,
+		stickline
+	},
+	{
+		{"minecraft:lowplanks","minecraft:lowplanks",""},
+		{"minecraft:lowplanks","minecraft:lowcon_stick",""},
+		stickline
+	},
+	{
+		{"minecraft:lowplanks","minecraft:lowplanks",""},
+		stickline,
+		stickline
+	}
+}
+for num, recipe in ipairs(mushroom_tool_recipes)
+do
+	core.register_craft({
+		output = "ethereal_bosses:"..tools[num]:lower().."_mushroom",
+		recipe = recipe
+	})
 end
 -- High Wood
 add.wood("minecraft:highwood_roots", "Highwood Roots", {terrain(213)})

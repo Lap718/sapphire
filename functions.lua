@@ -365,7 +365,7 @@ end
 add.woodtype = function(name, description, bark, treetop, fancy, simple, planks, pillar, tree, stick, waving, particle)
 waving = waving or 2
 particle = particle or "leaf"
-local stick = stick or "minecraft:stick"
+stick = stick or "minecraft:stick"
 add.plant(name.."wood_sapling", S("@1 Sapling", description), "sapling_"..description:lower()..".png", waving)
 add.wood(name.."wood", S("@1 Log", description), {
 	treetop, treetop, bark
@@ -385,10 +385,10 @@ core.register_craft({
 	output = stick.." 4",
 	recipe = {
 		{
-			name.."wood"
+			name.."planks"
 		},
 		{
-			name.."wood"
+			name.."planks"
 		}
 	}
 })

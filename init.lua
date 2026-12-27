@@ -39,12 +39,9 @@ add = nil
 S = nil
 
 -- TODO:
---v add more biomes
----> add more wood types
----> add grass variants
+--- add tea wood
 --- add workbench types
 --- add the freezer
 --- add the low river ores
 --- add more building blocks
 --- add a chatcommand to change the versionstring per-session
---- add workvench
