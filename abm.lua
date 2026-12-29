@@ -566,9 +566,23 @@ core.register_abm({
 	chance = 1,
 	action = function(pos, node)
 		if node.param2 == 2 then
+			local offset_checks = {
+				vector.new(0.,1,0.),
+				vector.new(1.,0,0.),
+				vector.new(-1,0,0.),
+				vector.new(0.,0,1.),
+				vector.new(0.,0,-1)
+			}
+			local occluded = 0
+			for _, c in ipairs(offset_checks)
+			do
+				if core.get_node(vector.offset(pos,c.x,c.y,c.z))["name"] ~= "air" then
+					occluded = (occluded or 0) + 1
+				end
+			end
 			if node.name == "minecraft:grass" and #core.get_objects_inside_radius(pos, 10) == 0 then
 				name = "minecraft:savanna_grass"
-			elseif node.name == "minecraft:savanna_grass" and #core.get_objects_inside_radius(pos, 10) > 0 then
+			elseif node.name == "minecraft:savanna_grass" and #core.get_objects_inside_radius(pos, 10) > 0 and occluded ~= 5 then
 				name = "minecraft:grass"
 				if core.get_node(vector.offset(pos,0,1,0))["name"] == "air" or core.get_node(vector.offset(pos,0,1,0))["name"]:find("svng") then
 					core.set_node(vector.offset(pos,0,1,0), {
