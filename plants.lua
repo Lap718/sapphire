@@ -209,7 +209,7 @@ else
 			"ice_stem_v"
 		},
 		["alphaver:bush"] = {
-			"flowers:bush"
+			"bush"
 		},
 		["minecraft:flower"] = {
 			"flower1s"
@@ -225,4 +225,4 @@ else
 			core.register_alias("flowers:"..name, to)
 		end
 	end
-	end
+end
