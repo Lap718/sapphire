@@ -22,6 +22,12 @@ add.nodebox("alphaver:bush", {
 	}
 })
 add.drawtype("alphaver:bush", "plantlike")
+add.plant("minecraft:flower2a", "Hydrangea", terrain2(11))
+add.override("minecraft:flower2a", "on_construct", function(pos)
+	if core.get_node(vector.offset(pos,0,-1,0))["param2"] == 2 then
+		core.set_node(pos, {name = "minecraft:flower2b"})
+	end
+end)
 ---- liquified flame
 add.item("minecraft:flame", "Liquified Flame", "liquified_flame.png")
 add.override("minecraft:flame", "on_use", core.item_eat(8))
@@ -108,6 +114,31 @@ core.register_decoration({
 })
 core.register_decoration({
 	deco_type = "simple",
+	place_on = "minecraft:grass",
+	decoration = "minecraft:flower2a",
+	sidelen = 16,
+	fill_ratio = .02,
+	y_min = -14,
+	y_max = 56,
+	biomes = {
+		"grasslands",
+		"grassyforest"
+	}
+})
+core.register_decoration({
+	deco_type = "simple",
+	place_on = "minecraft:grass",
+	decoration = "minecraft:flower2b",
+	sidelen = 16,
+	fill_ratio = .02,
+	y_min = -14,
+	y_max = 56,
+	biomes = {
+		"savanna"
+	}
+})
+core.register_decoration({
+	deco_type = "simple",
 	place_on = "air",
 	decoration = "minecraft:flame_ingot",
 	sidelen = 16,
@@ -132,36 +163,66 @@ core.register_decoration({
 })
 -- flowers
 if core.settings:get_bool("sp_flowers", true) then
-add.plant("flowers:frozenlily", "Frozen Lily", "frozen_lily.png", 1)
-add.glow("flowers:frozenlily", 10)
-add.plant("flowers:frozenlily_disc", "Frozen Lily (Disonnect)", "frozen_lily_disc.png", 1)
-add.drop("flowers:frozenlily_disc", "flowers:frozenlily")
-add.glow("flowers:frozenlily_disc", 12)
-add.plant("flowers:frozenlily_connect", "Frozen Lily (Connect)", "frozen_lily_connect.png")
-add.glow("flowers:frozenlily_connect", 15)
-add.plant("flowers:ice_stem_v", "Frigid Branches", "ice_branches.png")
-add.drop("flowers:frozenlily_connect", "flowers:frozenlily")
-add.plant("flowers:bush", "Glowing Bush", "glowing_bush.png")
-add.glow("flowers:bush", 15)
+	add.plant("flowers:frozenlily", "Frozen Lily", "frozen_lily.png", 1)
+	add.glow("flowers:frozenlily", 10)
+	add.plant("flowers:frozenlily_disc", "Frozen Lily (Disonnect)", "frozen_lily_disc.png", 1)
+	add.drop("flowers:frozenlily_disc", "flowers:frozenlily")
+	add.glow("flowers:frozenlily_disc", 12)
+	add.plant("flowers:frozenlily_connect", "Frozen Lily (Connect)", "frozen_lily_connect.png")
+	add.glow("flowers:frozenlily_connect", 15)
+	add.plant("flowers:ice_stem_v", "Frigid Branches", "ice_branches.png")
+	add.plant("flowers:flower1s", "Moon Flower", "flower1s.png")
+	add.plant("flowers:flower2s", "Sun Flower", "flower2s.png")
+	add.drop("flowers:frozenlily_connect", "flowers:frozenlily")
+	add.plant("flowers:bush", "Glowing Bush", "glowing_bush.png")
+	add.glow("flowers:bush", 15)
+	core.register_decoration({
+		deco_type = "simple",
+		place_on = "minecraft:grass",
+		decoration = "flowers:flower1s",
+		sidelen = 16,
+		fill_ratio = .08,
+		y_min = -14,
+		y_max = 3100,
+		biomes = {
+			"grasslands", "forest"
+		}
+	})
+	core.register_decoration({
+		deco_type = "simple",
+		place_on = "minecraft:grass",
+		decoration = "flowers:flower2s",
+		sidelen = 16,
+		fill_ratio = .08,
+		y_min = -14,
+		y_max = 3100,
+		biomes = "savanna"
+	})
 else
 	local aliases = {
-	["alphaver:waterlily"] = {
-		"frozenlily",
-		"frozenlily_connect",
-		"frozenlily_disc"
-	},
-	["minecraft:ice_stem"] = {
-		"ice_stem_v"
-	},
-	["alphaver:bush"] = {
-		"flowers:bush"
+		["alphaver:waterlily"] = {
+			"frozenlily",
+			"frozenlily_connect",
+			"frozenlily_disc"
+		},
+		["minecraft:ice_stem"] = {
+			"ice_stem_v"
+		},
+		["alphaver:bush"] = {
+			"flowers:bush"
+		},
+		["minecraft:flower"] = {
+			"flower1s"
+		},
+		["minecraft:rose"] = {
+			"flower2s"
+		}
 	}
-}
-for to, list in pairs(aliases)
-do
-for num, name in ipairs(list)
-do
-core.register_alias("flowers:"..name, to)
-end
-end
-end
+	for to, list in pairs(aliases)
+	do
+		for num, name in ipairs(list)
+		do
+			core.register_alias("flowers:"..name, to)
+		end
+	end
+	end

@@ -14,6 +14,9 @@ local scripts = {
 	"functions",
 	"dyes",
 	"obsidian",
+	"greenstone",
+	"wood",
+	"biomes",
 	"plants",
 	"qol",
 	"deco",
@@ -24,9 +27,6 @@ local scripts = {
 	"chunks",
 	"misc",
 	"chat",
-	"wood",
-	"greenstone",
-	"biomes"
 }
 for _, name in ipairs(scripts) do
 dofile(path..name..".lua")

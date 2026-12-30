@@ -264,6 +264,8 @@ add.override("minecraft:"..namepart, "place_param2", 1)
 end
 -- savanna
 --- nodes/blocks
+add.plant("minecraft:flower2b", "Savanna Hydrangea", terrain2(13))
+add.drop("minecraft:flower2b", "minecraft:flower2a")
 add.gravel("minecraft:savanna_bush", "Savanna Tallgrass", terrain2(80))
 add.override("minecraft:savanna_bush", "selection_box", {
 	type = "fixed",
