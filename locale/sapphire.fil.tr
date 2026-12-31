@@ -57,6 +57,7 @@ Low Mycon=Ugat ng Mycon
 Mycon Stem=Tangkay ng Mycon
 Mycon Cap=Takip ng Mycon
 ### trees
+@1 Crafting Table=Mesa ng @1
 @1 Sapling=Maliit na Puno ng @1
 @1 Log=@1
 @1 Leaves=mga Dahon ng @1
@@ -96,3 +97,10 @@ Greenstone Torch=Berdeng Ilaw
 Wooden Pressure Plate=Plato ng Kahoy
 Stone Pressure Plate=Plato ng Bato
 Stone Button=Pindutan
+## Chatcommands
+### params
+[<message>]=[<mensahe ng system>]
+<text>=<teksto>
+### tooltips
+Send or hide a SYSMSG=Mag-send ng o itago ang Mensahe ng System
+Set the versionstring displayed in the top left corner=Baguhin ang teksto sa itaas ng screen

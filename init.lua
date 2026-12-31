@@ -20,13 +20,11 @@ local scripts = {
 	"plants",
 	"qol",
 	"deco",
-	"version",
+	"infohuds",
 	"abm",
 	"hub",
 	"moves",
-	"chunks",
 	"misc",
-	"chat",
 }
 for _, name in ipairs(scripts) do
 dofile(path..name..".lua")
@@ -40,7 +38,6 @@ S = nil
 
 -- TODO:
 --- add tea wood
---- add workbench types
 --- add the freezer
 --- add the low river ores
 --- add more building blocks

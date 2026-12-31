@@ -14,6 +14,9 @@ sp_flowers (Biome Diversity) bool true
 # Useful for pre-existing worlds.
 sp_morecrafts (More Crafts) bool true
 
+# Makes Decoration Blocks have semi-transparent areas.
+sp_smt_deco (Semitrans Decoration Blocks) bool true
+
 # Adds saplings for the new woodtypes.
 sp_saplings (Saplings) bool true
 

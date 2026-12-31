@@ -72,13 +72,6 @@ local function flameberge_ability(_, player)
 end
 add.override("ethereal_bosses:flaming_sword", "on_place", flameberge_ability)
 add.override("ethereal_bosses:flaming_sword", "on_secondary_use", flameberge_ability)
-core.register_craft({
-	output = "mobs:leather 2",
-	recipe = {
-		"minecraft:paper", "mobs_mc:rotten_flesh"
-	},
-	type = "shapeless"
-})
 add.glass("minecraft:glass", "Glass Block", {terrain(49), "glass.png"})
 core.override_item("minecraft:water_source", {
 	inventory_image = terrain(207),
@@ -211,3 +204,35 @@ add.playerstep(function(dtime, player)
 	end
 	end)
 end
+local mobnames = {
+	"pig",
+	"chicken",
+	"sheep",
+	"cow"
+}
+for _, mobname in ipairs(mobnames)
+do
+	mobs:spawn({
+		name = "mobs_mc:"..mobname,
+		nodes = {"minecraft:grass"},
+		max_light = 15
+	})
+end
+core.register_alias("default:dirt", "minecraft:dirt")
+add.override("mobs_mc:mutton_raw", "on_pickup", function(itemstack, picker)
+	local colour = ""
+	if picker and picker:is_valid() then
+		local colours = {
+			"",
+			"_black",
+			"_blue",
+			"_green",
+			"_pink"
+		}
+		local reseed = math.random(2^31-1)
+		math.randomseed(picker:get_pos().x + picker:get_pos().y - picker:get_pos().z)
+		colour = colours[math.random(1,5)]
+		math.randomseed(reseed)
+	end
+	return core.item_pickup(ItemStack("minecraft:wool"..colour.." "..math.random(1, 4)), picker)
+end)

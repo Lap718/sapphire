@@ -60,6 +60,11 @@ do
 add[material] = function(name, description, tiles)
 local groups = {}
 groups[group] = 2
+if group == "crumbly" then
+	groups.dirt = 1
+elseif group == "cracky" then
+	groups.stone = 1
+end
 core.register_node(":"..name, {
 	description = S(description),
 	sounds = block_sound(material),
@@ -362,7 +367,7 @@ doors.register(name, {
 })
 add.override(name, "stack_max", 16)
 end
-add.woodtype = function(name, description, bark, treetop, fancy, simple, planks, pillar, tree, stick, waving, particle)
+add.woodtype = function(name, description, bark, treetop, fancy, simple, planks, pillar, wb, tree, stick, waving, particle)
 waving = waving or 2
 particle = particle or "leaf"
 stick = stick or "minecraft:stick"
@@ -376,6 +381,17 @@ add.wood(name.."pillar", S("Pillar (@1)", description), {
 add.wood(name.."planks", S("@1 Planks", description), {
 	planks
 })
+add.wood(name.."_crafting_table", "Workbench", {
+	terrain2(wb[1]),
+	planks,
+	terrain2(wb[2]),
+	terrain2(wb[2]),
+	terrain2(wb[3])
+})
+add.override(name.."_crafting_table", "description", S("@1 Crafting Table", S(description)))
+add.override(name.."_crafting_table", "on_rightclick", function(pos, node, player, itemstack)
+	core.registered_nodes["minecraft:crafting_table"].on_rightclick(pos, node, player, itemstack)
+end)
 add.stairs(name.."plank", description, {
 	planks
 }, "wood", name.."planks")
@@ -389,6 +405,17 @@ core.register_craft({
 		},
 		{
 			name.."planks"
+		}
+	}
+})
+core.register_craft({
+	output = name.."_crafting_table",
+	recipe = {
+		{
+			name.."planks", name.."planks"
+		},
+		{
+			name.."planks", name.."planks"
 		}
 	}
 })

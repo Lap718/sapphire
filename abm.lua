@@ -792,6 +792,7 @@ core.register_abm({
 	name = node.name:gsub(":stone",":deepslate")
 	if name == node.name or not core.registered_nodes[name] then
 	if node.name:find("ore") and not node.name:find("deepslate") then
+	name = name:gsub("lightstone", "greenstone")
 	name = name:gsub(":",":deepslate_")
 	else
 		core.spawn_falling_node(pos)
@@ -939,5 +940,29 @@ core.register_abm({
 	})
 	end
 	end
+	end
+})
+-- mobs
+core.register_abm({
+	label = "mob spawning",
+	nodenames = {"minecraft:sand", "minecraft:savanna_grass", "minecraft:svng", "minecraft:grass", "minecraft:snow_block"},
+	interval = 60,
+	chance = 5,
+	min_y = -1,
+	max_y = 30,
+	action = function(pos, node)
+		local mobnames = {
+			"pig",
+			"chicken",
+			"sheep",
+			"cow"
+		}
+		if core.get_node(vector.offset(pos,0,1,0))["name"] == "air" then
+			mobs:add_mob(pos, {
+				name = "mobs_mc:"..mobnames[math.random(1,4)],
+				child = false,
+				ignore_count = true
+			})
+		end
 	end
 })
